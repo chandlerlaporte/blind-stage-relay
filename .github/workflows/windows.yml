@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  release:
+    types: [published]
 
 permissions:
   contents: read
@@ -25,6 +27,8 @@ jobs:
   desktop:
     runs-on: windows-latest
     needs: backend-tests
+    permissions:
+      contents: write # only used by the release-asset step, which runs for published releases
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -58,3 +62,14 @@ jobs:
           name: ChessVision-AI-Setup
           path: desktop/release/*.exe
           if-no-files-found: error
+      - name: Attach the installer to the release
+        if: github.event_name == 'release'
+        working-directory: desktop/release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          sha256sum ChessVision-AI-Setup-*.exe > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release upload "$TAG" ChessVision-AI-Setup-*.exe SHA256SUMS.txt --clobber --repo "$GITHUB_REPOSITORY"
