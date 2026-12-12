@@ -1,7 +1,7 @@
 /**
  * Build the Windows installer from Linux or macOS without Wine.
  *  1. electron-builder --dir (unpacked win-x64 app, no executable editing)
- *  2. makensis (native binary shipped with electron-builder) with build/installer.nsi
+ *  2. makensis (native binary shipped with electron-builder) with installer-cross/chessvision.nsi
  * On Windows use `npm run dist:win` (electron-builder's NSIS target) instead.
  */
 import { execFileSync } from "node:child_process";
@@ -28,7 +28,7 @@ if (!nsisDir) {
 const makensis = path.join(nsisDir, process.platform === "darwin" ? "mac" : "linux", "makensis");
 fs.chmodSync(makensis, 0o755);
 const out = path.join(root, "release", `ChessVision-AI-Setup-${pkg.version}.exe`);
-run(makensis, ["-V2", "-INPUTCHARSET", "UTF8", `-DVERSION=${pkg.version}`, `-DSRC=${path.join(root, "release", "win-unpacked")}`, `-DOUTFILE=${out}`, path.join(root, "build", "installer.nsi")], {
+run(makensis, ["-V2", "-INPUTCHARSET", "UTF8", `-DVERSION=${pkg.version}`, `-DSRC=${path.join(root, "release", "win-unpacked")}`, `-DOUTFILE=${out}`, path.join(root, "installer-cross", "chessvision.nsi")], {
   env: { ...process.env, NSISDIR: nsisDir },
   cwd: path.join(root, "build"),
 });

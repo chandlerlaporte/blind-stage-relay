@@ -76,7 +76,7 @@ python scripts/build_windows_runtime.py                  # bundled CPython 3.13 
 cd desktop && npm run dist:win                           # electron-builder NSIS -> desktop/release/
 ```
 
-From Linux or macOS without Wine, `npm run dist:win:cross` builds the same app and packages it with `makensis` and `build/installer.nsi`. `.github/workflows/windows.yml` runs the whole pipeline on a Windows runner (tests, isolated-runtime smoke test, Electron e2e, installer).
+From Linux or macOS without Wine, `npm run dist:win:cross` builds the same app and packages it with `makensis` and `installer-cross/chessvision.nsi`. `.github/workflows/windows.yml` runs the whole pipeline on a Windows runner (tests, isolated-runtime smoke test, Electron e2e, installer).
 
 The installer is not code-signed. Windows SmartScreen will warn until you sign it with your own certificate (set `CSC_LINK`/`CSC_KEY_PASSWORD` for electron-builder).
 
