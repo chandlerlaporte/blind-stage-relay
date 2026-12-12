@@ -1,0 +1,745 @@
+{
+ "game": {
+  "id": 1,
+  "pgn_hash": "2a80a60f0b16a6cc4af94bc5b889f71577ce24bdacdc48bc980a86e0e603188d",
+  "pgn": "[Event \"Local practice game\"]\n[Site \"Offline\"]\n[Date \"2026.01.15\"]\n[Round \"1\"]\n[White \"Student\"]\n[Black \"Coach\"]\n[Result \"0-1\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2\nNf3# 0-1",
+  "white": "Student",
+  "black": "Coach",
+  "result": "0-1",
+  "event": "Local practice game",
+  "site": "Offline",
+  "date": "2026.01.15",
+  "white_elo": null,
+  "black_elo": null,
+  "eco": "C50",
+  "opening_name": "Italian Game: Blackburne-Kosti\u0107 Gambit",
+  "source": "pgn",
+  "ply_count": 14,
+  "imported_at": "2026-12-12 00:31:39"
+ },
+ "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+ "moves": [
+  {
+   "ply": 1,
+   "san": "e4",
+   "uci": "e2e4",
+   "color": "white",
+   "fen_before": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "fen_after": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+  },
+  {
+   "ply": 2,
+   "san": "e5",
+   "uci": "e7e5",
+   "color": "black",
+   "fen_before": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+   "fen_after": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+  },
+  {
+   "ply": 3,
+   "san": "Nf3",
+   "uci": "g1f3",
+   "color": "white",
+   "fen_before": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+   "fen_after": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2"
+  },
+  {
+   "ply": 4,
+   "san": "Nc6",
+   "uci": "b8c6",
+   "color": "black",
+   "fen_before": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+   "fen_after": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+  },
+  {
+   "ply": 5,
+   "san": "Bc4",
+   "uci": "f1c4",
+   "color": "white",
+   "fen_before": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "fen_after": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"
+  },
+  {
+   "ply": 6,
+   "san": "Nd4",
+   "uci": "c6d4",
+   "color": "black",
+   "fen_before": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+   "fen_after": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+  },
+  {
+   "ply": 7,
+   "san": "Nxe5",
+   "uci": "f3e5",
+   "color": "white",
+   "fen_before": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+   "fen_after": "r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4"
+  },
+  {
+   "ply": 8,
+   "san": "Qg5",
+   "uci": "d8g5",
+   "color": "black",
+   "fen_before": "r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+   "fen_after": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5"
+  },
+  {
+   "ply": 9,
+   "san": "Nxf7",
+   "uci": "e5f7",
+   "color": "white",
+   "fen_before": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5",
+   "fen_after": "r1b1kbnr/pppp1Npp/8/6q1/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5"
+  },
+  {
+   "ply": 10,
+   "san": "Qxg2",
+   "uci": "g5g2",
+   "color": "black",
+   "fen_before": "r1b1kbnr/pppp1Npp/8/6q1/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+   "fen_after": "r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQK2R w KQkq - 0 6"
+  },
+  {
+   "ply": 11,
+   "san": "Rf1",
+   "uci": "h1f1",
+   "color": "white",
+   "fen_before": "r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQK2R w KQkq - 0 6",
+   "fen_after": "r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQKR2 b Qkq - 1 6"
+  },
+  {
+   "ply": 12,
+   "san": "Qxe4+",
+   "uci": "g2e4",
+   "color": "black",
+   "fen_before": "r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQKR2 b Qkq - 1 6",
+   "fen_after": "r1b1kbnr/pppp1Npp/8/8/2Bnq3/8/PPPP1P1P/RNBQKR2 w Qkq - 0 7"
+  },
+  {
+   "ply": 13,
+   "san": "Be2",
+   "uci": "c4e2",
+   "color": "white",
+   "fen_before": "r1b1kbnr/pppp1Npp/8/8/2Bnq3/8/PPPP1P1P/RNBQKR2 w Qkq - 0 7",
+   "fen_after": "r1b1kbnr/pppp1Npp/8/8/3nq3/8/PPPPBP1P/RNBQKR2 b Qkq - 1 7"
+  },
+  {
+   "ply": 14,
+   "san": "Nf3#",
+   "uci": "d4f3",
+   "color": "black",
+   "fen_before": "r1b1kbnr/pppp1Npp/8/8/3nq3/8/PPPPBP1P/RNBQKR2 b Qkq - 1 7",
+   "fen_after": "r1b1kbnr/pppp1Npp/8/8/4q3/5n2/PPPPBP1P/RNBQKR2 w Qkq - 2 8"
+  }
+ ],
+ "review": {
+  "book_until_ply": 6,
+  "config": {
+   "depth": 8,
+   "multipv": 2,
+   "preset": "review",
+   "time_ms": 150
+  },
+  "critical_moments": [
+   {
+    "category": "blunder",
+    "color": "white",
+    "ply": 9,
+    "san": "Nxf7",
+    "swing": -34.1
+   }
+  ],
+  "engine": "Stockfish 18",
+  "final_eval_text": "0-1 (checkmate)",
+  "game_id": 1,
+  "graph": [
+   {
+    "ply": 0,
+    "white_cp": 46,
+    "white_win": 54.2
+   },
+   {
+    "ply": 1,
+    "white_cp": 40,
+    "white_win": 53.7
+   },
+   {
+    "ply": 2,
+    "white_cp": 48,
+    "white_win": 54.4
+   },
+   {
+    "ply": 3,
+    "white_cp": 47,
+    "white_win": 54.3
+   },
+   {
+    "ply": 4,
+    "white_cp": 39,
+    "white_win": 53.6
+   },
+   {
+    "ply": 5,
+    "white_cp": 20,
+    "white_win": 51.8
+   },
+   {
+    "ply": 6,
+    "white_cp": 131,
+    "white_win": 61.8
+   },
+   {
+    "ply": 7,
+    "white_cp": 45,
+    "white_win": 54.1
+   },
+   {
+    "ply": 8,
+    "white_cp": 55,
+    "white_win": 55.0
+   },
+   {
+    "ply": 9,
+    "white_cp": -362,
+    "white_win": 20.9
+   },
+   {
+    "ply": 10,
+    "white_cp": -310,
+    "white_win": 24.2
+   },
+   {
+    "ply": 11,
+    "white_cp": -520,
+    "white_win": 12.8
+   },
+   {
+    "ply": 12,
+    "white_cp": -485,
+    "white_win": 14.4
+   },
+   {
+    "ply": 13,
+    "white_cp": -1000,
+    "white_win": 0.0
+   },
+   {
+    "ply": 14,
+    "white_cp": -1000,
+    "white_win": 0.0
+   }
+  ],
+  "moves": [
+   {
+    "accuracy": 97.6,
+    "best_eval_text": "+0.46",
+    "best_line_san": [
+     "e4",
+     "e5",
+     "Nf3",
+     "Nc6",
+     "Bb5",
+     "Nd4",
+     "Nxd4",
+     "exd4"
+    ],
+    "best_san": "e4",
+    "best_uci": "e2e4",
+    "category": "book",
+    "color": "white",
+    "cpl": 6,
+    "eval_after_text": "+0.40",
+    "eval_before_text": "+0.46",
+    "fen_after": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "fen_before": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "missed_tactic": false,
+    "motif": null,
+    "move_number": 1,
+    "phase": "opening",
+    "ply": 1,
+    "san": "e4",
+    "stakes": 0.0,
+    "uci": "e2e4",
+    "white_cp_after": 40,
+    "white_win_after": 53.7,
+    "win_loss": 0.5
+   },
+   {
+    "accuracy": 96.8,
+    "best_eval_text": "-0.40",
+    "best_line_san": [
+     "e6",
+     "d4",
+     "d5",
+     "e5"
+    ],
+    "best_san": "e6",
+    "best_uci": "e7e6",
+    "category": "book",
+    "color": "black",
+    "cpl": 8,
+    "eval_after_text": "+0.48",
+    "eval_before_text": "+0.40",
+    "fen_after": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "fen_before": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "missed_tactic": false,
+    "motif": null,
+    "move_number": 1,
+    "phase": "opening",
+    "ply": 2,
+    "san": "e5",
+    "stakes": 0.7,
+    "uci": "e7e5",
+    "white_cp_after": 48,
+    "white_win_after": 54.4,
+    "win_loss": 0.7
+   },
+   {
+    "accuracy": 99.6,
+    "best_eval_text": "+0.48",
+    "best_line_san": [
+     "Nf3",
+     "Nc6",
+     "Bb5",
+     "a6",
+     "Ba4",
+     "Nf6",
+     "O-O",
+     "Be7"
+    ],
+    "best_san": "Nf3",
+    "best_uci": "g1f3",
+    "category": "book",
+    "color": "white",
+    "cpl": 1,
+    "eval_after_text": "+0.47",
+    "eval_before_text": "+0.48",
+    "fen_after": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "fen_before": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "missed_tactic": false,
+    "motif": null,
+    "move_number": 2,
+    "phase": "opening",
+    "ply": 3,
+    "san": "Nf3",
+    "stakes": 1.8,
+    "uci": "g1f3",
+    "white_cp_after": 47,
+    "white_win_after": 54.3,
+    "win_loss": 0.1
+   },
+   {
+    "accuracy": 100.0,
+    "best_eval_text": "-0.47",
+    "best_line_san": [
+     "Nc6",
+     "Bb5",
+     "a6",
+     "Ba4",
+     "Nf6",
+     "O-O",
+     "Be7",
+     "Re1"
+    ],
+    "best_san": "Nc6",
+    "best_uci": "b8c6",
+    "category": "book",
+    "color": "black",
+    "cpl": 0,
+    "eval_after_text": "+0.39",
+    "eval_before_text": "+0.47",
+    "fen_after": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "fen_before": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "missed_tactic": false,
+    "motif": null,
+    "move_number": 2,
+    "phase": "opening",
+    "ply": 4,
+    "san": "Nc6",
+    "stakes": 0.2,
+    "uci": "b8c6",
+    "white_cp_after": 39,
+    "white_win_after": 53.6,
+    "win_loss": 0.0
+   },
+   {
+    "accuracy": 92.5,
+    "best_eval_text": "+0.39",
+    "best_line_san": [
+     "Bb5",
+     "a6",
+     "Ba4",
+     "Nf6",
+     "O-O",
+     "Be7",
+     "Re1",
+     "b5"
+    ],
+    "best_san": "Bb5",
+    "best_uci": "f1b5",
+    "category": "book",
+    "color": "white",
+    "cpl": 19,
+    "eval_after_text": "+0.20",
+    "eval_before_text": "+0.39",
+    "fen_after": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "fen_before": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "missed_tactic": false,
+    "motif": null,
+    "move_number": 3,
+    "phase": "opening",
+    "ply": 5,
+    "san": "Bc4",
+    "stakes": 0.1,
+    "uci": "f1c4",
+    "white_cp_after": 20,
+    "white_win_after": 51.8,
+    "win_loss": 1.7
+   },
+   {
+    "accuracy": 63.6,
+    "best_eval_text": "-0.20",
+    "best_line_san": [
+     "Nf6",
+     "Ng5",
+     "d5",
+     "exd5",
+     "Nd4",
+     "c3",
+     "b5"
+    ],
+    "best_san": "Nf6",
+    "best_uci": "g8f6",
+    "category": "book",
+    "color": "black",
+    "cpl": 111,
+    "eval_after_text": "+1.31",
+    "eval_before_text": "+0.20",
+    "fen_after": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    "fen_before": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "missed_tactic": false,
+    "motif": null,
+    "move_number": 3,
+    "phase": "opening",
+    "ply": 6,
+    "san": "Nd4",
+    "stakes": 0.6,
+    "uci": "c6d4",
+    "white_cp_after": 131,
+    "white_win_after": 61.8,
+    "win_loss": 10.0
+   },
+   {
+    "accuracy": 70.6,
+    "best_eval_text": "+1.31",
+    "best_line_san": [
+     "Nxd4",
+     "exd4",
+     "O-O",
+     "Ne7",
+     "d3"
+    ],
+    "best_san": "Nxd4",
+    "best_uci": "f3d4",
+    "category": "good",
+    "color": "white",
+    "cpl": 86,
+    "eval_after_text": "+0.45",
+    "eval_before_text": "+1.31",
+    "fen_after": "r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+    "fen_before": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    "missed_tactic": false,
+    "motif": null,
+    "move_number": 4,
+    "phase": "opening",
+    "ply": 7,
+    "san": "Nxe5",
+    "stakes": 1.5,
+    "uci": "f3e5",
+    "white_cp_after": 45,
+    "white_win_after": 54.1,
+    "win_loss": 7.7
+   },
+   {
+    "accuracy": 96.0,
+    "best_eval_text": "-0.45",
+    "best_line_san": [
+     "Qg5",
+     "Bxf7+",
+     "Ke7",
+     "Bxg8",
+     "Qxg2"
+    ],
+    "best_san": "Qg5",
+    "best_uci": "d8g5",
+    "category": "best",
+    "color": "black",
+    "cpl": 10,
+    "eval_after_text": "+0.55",
+    "eval_before_text": "+0.45",
+    "fen_after": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5",
+    "fen_before": "r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+    "missed_tactic": false,
+    "motif": null,
+    "move_number": 4,
+    "phase": "opening",
+    "ply": 8,
+    "san": "Qg5",
+    "stakes": 4.4,
+    "uci": "d8g5",
+    "white_cp_after": 55,
+    "white_win_after": 55.0,
+    "win_loss": 0.9
+   },
+   {
+    "accuracy": 20.1,
+    "best_eval_text": "+0.55",
+    "best_line_san": [
+     "Bxf7+",
+     "Ke7",
+     "O-O",
+     "Qxe5",
+     "Bxg8",
+     "Rxg8"
+    ],
+    "best_san": "Bxf7+",
+    "best_uci": "c4f7",
+    "category": "blunder",
+    "color": "white",
+    "cpl": 417,
+    "eval_after_text": "-3.62",
+    "eval_before_text": "+0.55",
+    "fen_after": "r1b1kbnr/pppp1Npp/8/6q1/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+    "fen_before": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5",
+    "missed_tactic": false,
+    "motif": "hung_material",
+    "move_number": 5,
+    "phase": "opening",
+    "ply": 9,
+    "san": "Nxf7",
+    "stakes": 10.4,
+    "uci": "e5f7",
+    "white_cp_after": -362,
+    "white_win_after": 20.9,
+    "win_loss": 34.2
+   },
+   {
+    "accuracy": 86.0,
+    "best_eval_text": "+3.62",
+    "best_line_san": [
+     "Qxg2",
+     "d3",
+     "Qxh1+",
+     "Kd2",
+     "Qxh2",
+     "Nxh8",
+     "Qxf2+",
+     "Kc3"
+    ],
+    "best_san": "Qxg2",
+    "best_uci": "g5g2",
+    "category": "strong",
+    "color": "black",
+    "cpl": 52,
+    "eval_after_text": "-3.10",
+    "eval_before_text": "-3.62",
+    "fen_after": "r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQK2R w KQkq - 0 6",
+    "fen_before": "r1b1kbnr/pppp1Npp/8/6q1/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+    "missed_tactic": false,
+    "motif": null,
+    "move_number": 5,
+    "phase": "opening",
+    "ply": 10,
+    "san": "Qxg2",
+    "stakes": 48.3,
+    "uci": "g5g2",
+    "white_cp_after": -310,
+    "white_win_after": 24.2,
+    "win_loss": 3.3
+   },
+   {
+    "accuracy": 59.7,
+    "best_eval_text": "-3.10",
+    "best_line_san": [
+     "d3",
+     "Qxh1+",
+     "Kd2",
+     "Qxd1+",
+     "Kxd1",
+     "d5",
+     "Bxd5",
+     "Nf6"
+    ],
+    "best_san": "d3",
+    "best_uci": "d2d3",
+    "category": "inaccuracy",
+    "color": "white",
+    "cpl": 210,
+    "eval_after_text": "-5.20",
+    "eval_before_text": "-3.10",
+    "fen_after": "r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQKR2 b Qkq - 1 6",
+    "fen_before": "r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQK2R w KQkq - 0 6",
+    "missed_tactic": false,
+    "motif": "hung_material",
+    "move_number": 6,
+    "phase": "opening",
+    "ply": 11,
+    "san": "Rf1",
+    "stakes": 2.3,
+    "uci": "h1f1",
+    "white_cp_after": -520,
+    "white_win_after": 12.8,
+    "win_loss": 11.4
+   },
+   {
+    "accuracy": 93.4,
+    "best_eval_text": "+5.20",
+    "best_line_san": [
+     "Qxe4+",
+     "Qe2",
+     "Qxe2+",
+     "Bxe2",
+     "Kxf7",
+     "c3",
+     "Nxe2",
+     "Kxe2"
+    ],
+    "best_san": "Qxe4+",
+    "best_uci": "g2e4",
+    "category": "best",
+    "color": "black",
+    "cpl": 35,
+    "eval_after_text": "-4.85",
+    "eval_before_text": "-5.20",
+    "fen_after": "r1b1kbnr/pppp1Npp/8/8/2Bnq3/8/PPPP1P1P/RNBQKR2 w Qkq - 0 7",
+    "fen_before": "r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQKR2 b Qkq - 1 6",
+    "missed_tactic": false,
+    "motif": null,
+    "move_number": 6,
+    "phase": "opening",
+    "ply": 12,
+    "san": "Qxe4+",
+    "stakes": 8.5,
+    "uci": "g2e4",
+    "white_cp_after": -485,
+    "white_win_after": 14.4,
+    "win_loss": 1.5
+   },
+   {
+    "accuracy": 52.0,
+    "best_eval_text": "-4.85",
+    "best_line_san": [
+     "Qe2",
+     "Qxe2+",
+     "Bxe2",
+     "Kxf7",
+     "Bc4+",
+     "Ke8",
+     "c3",
+     "Nc6"
+    ],
+    "best_san": "Qe2",
+    "best_uci": "d1e2",
+    "category": "inaccuracy",
+    "color": "white",
+    "cpl": 515,
+    "eval_after_text": "-#1",
+    "eval_before_text": "-4.85",
+    "fen_after": "r1b1kbnr/pppp1Npp/8/8/3nq3/8/PPPPBP1P/RNBQKR2 b Qkq - 1 7",
+    "fen_before": "r1b1kbnr/pppp1Npp/8/8/2Bnq3/8/PPPP1P1P/RNBQKR2 w Qkq - 0 7",
+    "missed_tactic": false,
+    "motif": "allowed_mate",
+    "move_number": 7,
+    "phase": "opening",
+    "ply": 13,
+    "san": "Be2",
+    "stakes": 14.4,
+    "uci": "c4e2",
+    "white_cp_after": -1000,
+    "white_win_after": 0.0,
+    "win_loss": 14.4
+   },
+   {
+    "accuracy": 100.0,
+    "best_eval_text": "#1",
+    "best_line_san": [
+     "Nf3#"
+    ],
+    "best_san": "Nf3#",
+    "best_uci": "d4f3",
+    "category": "strong",
+    "color": "black",
+    "cpl": 0,
+    "eval_after_text": "0-1 (checkmate)",
+    "eval_before_text": "-#1",
+    "fen_after": "r1b1kbnr/pppp1Npp/8/8/4q3/5n2/PPPPBP1P/RNBQKR2 w Qkq - 2 8",
+    "fen_before": "r1b1kbnr/pppp1Npp/8/8/3nq3/8/PPPPBP1P/RNBQKR2 b Qkq - 1 7",
+    "missed_tactic": false,
+    "motif": null,
+    "move_number": 7,
+    "phase": "opening",
+    "ply": 14,
+    "san": "Nf3#",
+    "stakes": 14.0,
+    "uci": "d4f3",
+    "white_cp_after": -1000,
+    "white_win_after": 0.0,
+    "win_loss": 0.0
+   }
+  ],
+  "opening": {
+   "eco": "C50",
+   "family": "Italian Game",
+   "left_book_at_ply": 7,
+   "name": "Italian Game: Blackburne-Kosti\u0107 Gambit",
+   "variation": "Blackburne-Kosti\u0107 Gambit"
+  },
+  "phases": {
+   "opening": {
+    "black_avg_loss": 2.3,
+    "plies": [
+     1,
+     14
+    ],
+    "white_avg_loss": 10.0
+   }
+  },
+  "result": "0-1",
+  "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "summary": {
+   "black": {
+    "accuracy": 90.8,
+    "acpl": 30.9,
+    "avg_win_loss": 2.36,
+    "counts": {
+     "best": 2,
+     "blunder": 0,
+     "book": 3,
+     "brilliant": 0,
+     "good": 0,
+     "inaccuracy": 0,
+     "missed_tactic": 0,
+     "mistake": 0,
+     "strong": 2
+    }
+   },
+   "white": {
+    "accuracy": 70.3,
+    "acpl": 179.1,
+    "avg_win_loss": 10.0,
+    "counts": {
+     "best": 0,
+     "blunder": 1,
+     "book": 3,
+     "brilliant": 0,
+     "good": 1,
+     "inaccuracy": 2,
+     "missed_tactic": 0,
+     "mistake": 0,
+     "strong": 0
+    }
+   }
+  }
+ },
+ "review_id": 1
+}

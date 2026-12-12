@@ -1,0 +1,60 @@
+name: Windows build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: python scripts/fetch_stockfish.py --platform windows
+      - run: python -m pytest -q
+      - run: ruff check backend tests --select F,E9
+
+  desktop:
+    runs-on: windows-latest
+    needs: backend-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: Assemble the bundled Python runtime and Stockfish
+        run: python scripts/build_windows_runtime.py
+      - name: Smoke-test the bundled runtime (isolated, as the app runs it)
+        run: python scripts/smoke_backend.py --python resources/python-win/python.exe --isolated
+      - name: Install, typecheck, unit tests, build
+        working-directory: desktop
+        run: |
+          npm ci
+          npm run build
+          npm test
+      - name: Electron end-to-end tests
+        working-directory: desktop
+        env:
+          CHESSVISION_PYTHON: ${{ github.workspace }}\resources\python-win\python.exe
+        run: npm run test:e2e
+      - name: Build the NSIS installer
+        working-directory: desktop
+        run: npx electron-builder --win nsis --x64 --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChessVision-AI-Setup
+          path: desktop/release/*.exe
+          if-no-files-found: error

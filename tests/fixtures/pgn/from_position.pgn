@@ -1,0 +1,9 @@
+[Event "Endgame drill"]
+[Site "Offline"]
+[White "Student"]
+[Black "Coach"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1"]
+
+1. Ra8# 1-0
