@@ -1,0 +1,49 @@
+{
+ "perspective": "both_sides",
+ "player_names": [],
+ "games_imported": 1,
+ "games_analyzed": 1,
+ "positions_analyzed": 1,
+ "analysis_sessions": 1,
+ "engine_evaluations_cached": 16,
+ "claude_explanations_cached": 0,
+ "average_accuracy": 80.5,
+ "average_acpl": 105.0,
+ "category_counts": {
+  "blunder": 1,
+  "strong": 2,
+  "inaccuracy": 2
+ },
+ "common_mistakes": [
+  {
+   "motif": "hung_material",
+   "label": "Left material hanging",
+   "count": 1
+  }
+ ],
+ "openings": [
+  {
+   "opening": "Italian Game",
+   "eco": "C50",
+   "games": 1,
+   "score_pct": null,
+   "avg_accuracy": 80.5
+  }
+ ],
+ "trend": [
+  {
+   "game_id": 1,
+   "date": "2026.01.15",
+   "accuracy": 80.5,
+   "acpl": 105.0,
+   "label": "Student vs Coach",
+   "moving_avg": 80.5
+  }
+ ],
+ "trend_slope": null,
+ "trend_direction": "insufficient data",
+ "sessions": {
+  "sessions": 1,
+  "positions": 1
+ }
+}

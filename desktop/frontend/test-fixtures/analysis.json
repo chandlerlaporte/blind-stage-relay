@@ -1,0 +1,619 @@
+{
+ "status": "ok",
+ "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+ "epd": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -",
+ "source": "manual",
+ "safety": {
+  "allowed": true,
+  "reason_code": "source_allowed",
+  "message": "Analysis allowed for manual positions.",
+  "source": "manual",
+  "context": null,
+  "lockout_remaining_s": 0.0
+ },
+ "engine": {
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "side_to_move": "white",
+  "engine": "Stockfish 18",
+  "preset": "quick",
+  "depth": 12,
+  "seldepth": 26,
+  "nodes": 260505,
+  "nps": 1400564,
+  "time_ms": 186,
+  "limits": {
+   "depth": 12,
+   "time_ms": 400
+  },
+  "candidates": [
+   {
+    "rank": 1,
+    "uci": "f1b5",
+    "san": "Bb5",
+    "score_cp": 56,
+    "mate": null,
+    "eval_text": "+0.56",
+    "white_cp": 56,
+    "white_mate": null,
+    "white_eval_text": "+0.56",
+    "win_probability": 55.1,
+    "pv_uci": [
+     "f1b5",
+     "a7a6",
+     "b5a4",
+     "g8f6",
+     "e1g1",
+     "f8c5"
+    ],
+    "pv_san": [
+     "Bb5",
+     "a6",
+     "Ba4",
+     "Nf6",
+     "O-O",
+     "Bc5"
+    ],
+    "depth": 12,
+    "seldepth": 26
+   },
+   {
+    "rank": 2,
+    "uci": "d2d4",
+    "san": "d4",
+    "score_cp": 45,
+    "mate": null,
+    "eval_text": "+0.45",
+    "white_cp": 45,
+    "white_mate": null,
+    "white_eval_text": "+0.45",
+    "win_probability": 54.1,
+    "pv_uci": [
+     "d2d4",
+     "e5d4",
+     "f3d4",
+     "g8f6",
+     "d4c6",
+     "b7c6",
+     "f1d3",
+     "d7d5",
+     "b1c3",
+     "f8c5",
+     "e1g1",
+     "e8g8",
+     "c1g5"
+    ],
+    "pv_san": [
+     "d4",
+     "exd4",
+     "Nxd4",
+     "Nf6",
+     "Nxc6",
+     "bxc6",
+     "Bd3",
+     "d5",
+     "Nc3",
+     "Bc5",
+     "O-O",
+     "O-O",
+     "Bg5"
+    ],
+    "depth": 12,
+    "seldepth": 15
+   },
+   {
+    "rank": 3,
+    "uci": "f1c4",
+    "san": "Bc4",
+    "score_cp": 30,
+    "mate": null,
+    "eval_text": "+0.30",
+    "white_cp": 30,
+    "white_mate": null,
+    "white_eval_text": "+0.30",
+    "win_probability": 52.8,
+    "pv_uci": [
+     "f1c4",
+     "g8f6",
+     "d2d3",
+     "d7d5",
+     "e4d5",
+     "f6d5",
+     "e1g1"
+    ],
+    "pv_san": [
+     "Bc4",
+     "Nf6",
+     "d3",
+     "d5",
+     "exd5",
+     "Nxd5",
+     "O-O"
+    ],
+    "depth": 12,
+    "seldepth": 22
+   }
+  ],
+  "best_move": {
+   "rank": 1,
+   "uci": "f1b5",
+   "san": "Bb5",
+   "score_cp": 56,
+   "mate": null,
+   "eval_text": "+0.56",
+   "white_cp": 56,
+   "white_mate": null,
+   "white_eval_text": "+0.56",
+   "win_probability": 55.1,
+   "pv_uci": [
+    "f1b5",
+    "a7a6",
+    "b5a4",
+    "g8f6",
+    "e1g1",
+    "f8c5"
+   ],
+   "pv_san": [
+    "Bb5",
+    "a6",
+    "Ba4",
+    "Nf6",
+    "O-O",
+    "Bc5"
+   ],
+   "depth": 12,
+   "seldepth": 26
+  },
+  "evaluation": {
+   "white_cp": 56,
+   "white_mate": null,
+   "text": "+0.56",
+   "pov_text": "+0.56",
+   "white_win_probability": 55.1
+  }
+ },
+ "cached": false,
+ "config": {
+  "preset": "quick",
+  "depth": 12,
+  "time_ms": 400,
+  "multipv": 3
+ },
+ "game_state": {
+  "is_check": false,
+  "is_checkmate": false,
+  "is_stalemate": false,
+  "is_insufficient_material": false,
+  "is_game_over": false,
+  "result": null,
+  "termination": null,
+  "legal_move_count": 27
+ },
+ "breakdown": {
+  "material": {
+   "counts": {
+    "white": {
+     "pawn": 8,
+     "knight": 2,
+     "bishop": 2,
+     "rook": 2,
+     "queen": 1
+    },
+    "black": {
+     "pawn": 8,
+     "knight": 2,
+     "bishop": 2,
+     "rook": 2,
+     "queen": 1
+    }
+   },
+   "points": {
+    "white": 39,
+    "black": 39
+   },
+   "balance": 0,
+   "bishop_pair": {
+    "white": true,
+    "black": true
+   },
+   "phase": "opening",
+   "notes": [
+    "Material is level."
+   ]
+  },
+  "king_safety": {
+   "white": {
+    "score": 90,
+    "king_square": "e1",
+    "pawn_shield": 2,
+    "open_files": [],
+    "semi_open_files": [],
+    "zone_attackers": 0,
+    "attacked_zone_squares": 0,
+    "castled": false,
+    "can_castle": true,
+    "in_check": false,
+    "notes": [
+     "2/3 pawn-shield squares occupied.",
+     "King can still castle."
+    ]
+   },
+   "black": {
+    "score": 90,
+    "king_square": "e8",
+    "pawn_shield": 2,
+    "open_files": [],
+    "semi_open_files": [],
+    "zone_attackers": 0,
+    "attacked_zone_squares": 0,
+    "castled": false,
+    "can_castle": true,
+    "in_check": false,
+    "notes": [
+     "2/3 pawn-shield squares occupied.",
+     "King can still castle."
+    ]
+   }
+  },
+  "piece_activity": {
+   "white": {
+    "mobility": 14,
+    "mobility_by_piece": {
+     "knight": 7,
+     "rook": 1,
+     "bishop": 5,
+     "queen": 1
+    },
+    "undeveloped_minor_pieces": 3,
+    "rooks_on_open_or_half_open_files": [],
+    "rooks_on_seventh": [],
+    "knight_outposts": [],
+    "score": 32
+   },
+   "black": {
+    "mobility": 18,
+    "mobility_by_piece": {
+     "knight": 8,
+     "bishop": 5,
+     "queen": 4,
+     "rook": 1
+    },
+    "undeveloped_minor_pieces": 3,
+    "rooks_on_open_or_half_open_files": [],
+    "rooks_on_seventh": [],
+    "knight_outposts": [],
+    "score": 44
+   },
+   "notes": [
+    "Piece mobility is roughly equal (14 vs 18 moves)."
+   ]
+  },
+  "pawn_structure": {
+   "white": {
+    "pawns": 8,
+    "doubled_files": [],
+    "isolated": [],
+    "backward": [],
+    "passed": [],
+    "islands": 1,
+    "score": 100
+   },
+   "black": {
+    "pawns": 8,
+    "doubled_files": [],
+    "isolated": [],
+    "backward": [],
+    "passed": [],
+    "islands": 1,
+    "score": 100
+   },
+   "notes": [
+    "Neither side has obvious pawn weaknesses."
+   ]
+  },
+  "center_control": {
+   "white": {
+    "core_attacks": 3,
+    "extended_attacks": 11,
+    "occupied_center": [
+     "e4"
+    ],
+    "pawn_center": [
+     "e4"
+    ],
+    "score": 50
+   },
+   "black": {
+    "core_attacks": 3,
+    "extended_attacks": 11,
+    "occupied_center": [
+     "e5"
+    ],
+    "pawn_center": [
+     "e5"
+    ],
+    "score": 50
+   },
+   "notes": [
+    "Central control is balanced."
+   ]
+  },
+  "space": {
+   "white": 6,
+   "black": 5
+  },
+  "phase": "opening"
+ },
+ "tactics": {
+  "hanging": {
+   "white": [],
+   "black": []
+  },
+  "pins": [],
+  "skewers": [],
+  "checks_available": [],
+  "captures_available": [
+   "Nxe5"
+  ],
+  "in_check": false,
+  "candidate_lines": [
+   {
+    "san": "Bb5",
+    "plies": [
+     {
+      "ply": 1,
+      "side": "white",
+      "san": "Bb5",
+      "motifs": []
+     },
+     {
+      "ply": 2,
+      "side": "black",
+      "san": "a6",
+      "motifs": []
+     },
+     {
+      "ply": 3,
+      "side": "white",
+      "san": "Ba4",
+      "motifs": []
+     },
+     {
+      "ply": 4,
+      "side": "black",
+      "san": "Nf6",
+      "motifs": []
+     },
+     {
+      "ply": 5,
+      "side": "white",
+      "san": "O-O",
+      "motifs": []
+     },
+     {
+      "ply": 6,
+      "side": "black",
+      "san": "Bc5",
+      "motifs": []
+     }
+    ],
+    "material_swing_for_side_to_move": 0,
+    "final_fen": "r1bqk2r/1ppp1ppp/p1n2n2/2b1p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6"
+   },
+   {
+    "san": "d4",
+    "plies": [
+     {
+      "ply": 1,
+      "side": "white",
+      "san": "d4",
+      "motifs": []
+     },
+     {
+      "ply": 2,
+      "side": "black",
+      "san": "exd4",
+      "motifs": [
+       {
+        "type": "capture",
+        "san": "exd4",
+        "captured": "pawn"
+       }
+      ]
+     },
+     {
+      "ply": 3,
+      "side": "white",
+      "san": "Nxd4",
+      "motifs": [
+       {
+        "type": "capture",
+        "san": "Nxd4",
+        "captured": "pawn"
+       }
+      ]
+     },
+     {
+      "ply": 4,
+      "side": "black",
+      "san": "Nf6",
+      "motifs": []
+     },
+     {
+      "ply": 5,
+      "side": "white",
+      "san": "Nxc6",
+      "motifs": [
+       {
+        "type": "capture",
+        "san": "Nxc6",
+        "captured": "knight"
+       },
+       {
+        "type": "piece_left_en_prise",
+        "san": "Nxc6",
+        "square": "c6"
+       }
+      ]
+     },
+     {
+      "ply": 6,
+      "side": "black",
+      "san": "bxc6",
+      "motifs": [
+       {
+        "type": "capture",
+        "san": "bxc6",
+        "captured": "knight"
+       }
+      ]
+     },
+     {
+      "ply": 7,
+      "side": "white",
+      "san": "Bd3",
+      "motifs": []
+     },
+     {
+      "ply": 8,
+      "side": "black",
+      "san": "d5",
+      "motifs": []
+     }
+    ],
+    "material_swing_for_side_to_move": 0,
+    "final_fen": "r1bqkb1r/p1p2ppp/2p2n2/3p4/4P3/3B4/PPP2PPP/RNBQK2R w KQkq - 0 7"
+   },
+   {
+    "san": "Bc4",
+    "plies": [
+     {
+      "ply": 1,
+      "side": "white",
+      "san": "Bc4",
+      "motifs": []
+     },
+     {
+      "ply": 2,
+      "side": "black",
+      "san": "Nf6",
+      "motifs": []
+     },
+     {
+      "ply": 3,
+      "side": "white",
+      "san": "d3",
+      "motifs": []
+     },
+     {
+      "ply": 4,
+      "side": "black",
+      "san": "d5",
+      "motifs": []
+     },
+     {
+      "ply": 5,
+      "side": "white",
+      "san": "exd5",
+      "motifs": [
+       {
+        "type": "capture",
+        "san": "exd5",
+        "captured": "pawn"
+       }
+      ]
+     },
+     {
+      "ply": 6,
+      "side": "black",
+      "san": "Nxd5",
+      "motifs": [
+       {
+        "type": "capture",
+        "san": "Nxd5",
+        "captured": "pawn"
+       }
+      ]
+     },
+     {
+      "ply": 7,
+      "side": "white",
+      "san": "O-O",
+      "motifs": []
+     }
+    ],
+    "material_swing_for_side_to_move": 0,
+    "final_fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 1 6"
+   }
+  ],
+  "threat": {
+   "by": "black",
+   "move_san": "Nf6",
+   "move_uci": "g8f6",
+   "line_san": [
+    "Nf6",
+    "Nc3",
+    "Bb4",
+    "Bb5",
+    "O-O",
+    "O-O"
+   ],
+   "eval_if_ignored": "-0.45",
+   "swing_cp": 101,
+   "significant": false,
+   "mate_threat": false,
+   "motifs": [],
+   "explanation": "If white passed, black would play Nf6 (evaluation -0.45 for white)"
+  }
+ },
+ "opening": {
+  "eco": "C44",
+  "name": "King's Knight Opening: Normal Variation",
+  "family": "King's Knight Opening",
+  "variation": "Normal Variation",
+  "line": "1. e4 e5 2. Nf3 Nc6",
+  "in_book": true,
+  "left_book_at_ply": null,
+  "continuations": [
+   {
+    "san": "Bb5",
+    "uci": "f1b5",
+    "named_lines": 147,
+    "leads_to": "Ruy Lopez",
+    "eco": "C60"
+   },
+   {
+    "san": "Bc4",
+    "uci": "f1c4",
+    "named_lines": 137,
+    "leads_to": "Italian Game",
+    "eco": "C50"
+   },
+   {
+    "san": "d4",
+    "uci": "d2d4",
+    "named_lines": 50,
+    "leads_to": "Scotch Game",
+    "eco": "C44"
+   },
+   {
+    "san": "Nc3",
+    "uci": "b1c3",
+    "named_lines": 39,
+    "leads_to": "Three Knights Opening",
+    "eco": "C46"
+   },
+   {
+    "san": "c3",
+    "uci": "c2c3",
+    "named_lines": 16,
+    "leads_to": "Ponziani Opening",
+    "eco": "C44"
+   }
+  ],
+  "strategic_ideas": [],
+  "tactical_themes": [],
+  "notes_source": null,
+  "source": "lichess-org/chess-openings (CC0)"
+ },
+ "analysis_hash": "51f41835c568b1030f70f79ac355bdc1"
+}

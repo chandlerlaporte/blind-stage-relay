@@ -1,0 +1,57 @@
+{
+ "status": "fallback",
+ "generator": "offline",
+ "fallback_reason": "no_api_key",
+ "fallback_message": "No Claude API key is configured (demo mode).",
+ "explanation": {
+  "overview": "White accuracy 70.3%, Black accuracy 90.8%. This summary was generated offline from the engine review.",
+  "strongest_moments": [
+   {
+    "ply": 10,
+    "san": "Qxg2",
+    "explanation": "Classified as strong by the engine review."
+   },
+   {
+    "ply": 14,
+    "san": "Nf3#",
+    "explanation": "Classified as strong by the engine review."
+   }
+  ],
+  "key_mistakes": [
+   {
+    "ply": 9,
+    "san": "Nxf7",
+    "better": "Bxf7+",
+    "explanation": "Blunder: the winning chances dropped by 34%."
+   },
+   {
+    "ply": 13,
+    "san": "Be2",
+    "better": "Qe2",
+    "explanation": "Inaccuracy: the winning chances dropped by 14%."
+   },
+   {
+    "ply": 11,
+    "san": "Rf1",
+    "better": "d3",
+    "explanation": "Inaccuracy: the winning chances dropped by 11%."
+   }
+  ],
+  "missed_opportunities": [],
+  "opening_observations": "Opening: Italian Game: Blackburne-Kosti\u0107 Gambit (C50).",
+  "middlegame_observations": "See the classified moves for the turning points.",
+  "endgame_observations": "The game did not reach an endgame.",
+  "learning_topics": [
+   "Blunder checks: look for checks, captures and threats before each move",
+   "Opening principles in your repertoire"
+  ],
+  "uncertainty_notes": [
+   "Offline template summary; enable Claude for a narrative review."
+  ]
+ },
+ "validation": {
+  "valid": true,
+  "errors": [],
+  "warnings": []
+ }
+}

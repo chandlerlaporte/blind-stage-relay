@@ -1,0 +1,78 @@
+{
+ "status": "fallback",
+ "generator": "offline",
+ "cached": false,
+ "model": null,
+ "fallback_reason": "no_api_key",
+ "fallback_message": "No Claude API key is configured (demo mode).",
+ "explanation": {
+  "summary": "White to move. Stockfish assesses a slight edge for White (+0.56, depth 12).",
+  "best_move": {
+   "san": "Bb5",
+   "why_best": "Bb5 is Stockfish's first choice at depth 12 (+0.56 for white)."
+  },
+  "strategic_purpose": "The move develops the bishop.",
+  "tactical_ideas": [],
+  "opponent_response": {
+   "san": "a6",
+   "explanation": "The engine expects a6 in reply, continuing a6 Ba4 Nf6 O-O Bc5."
+  },
+  "alternatives": [
+   {
+    "san": "d4",
+    "assessment": "Evaluated +0.45 for white.",
+    "compared_to_best": "0.11 pawns worse than Bb5."
+   },
+   {
+    "san": "Bc4",
+    "assessment": "Evaluated +0.30 for white.",
+    "compared_to_best": "0.26 pawns worse than Bb5."
+   }
+  ],
+  "candidate_details": [
+   {
+    "san": "Bb5",
+    "strategic_purpose": "It develops the bishop.",
+    "tactical_consequences": "No forcing tactics in the first moves of the line.",
+    "advantages": [
+     "Engine evaluation +0.56 for white."
+    ],
+    "disadvantages": []
+   },
+   {
+    "san": "d4",
+    "strategic_purpose": "It stakes a claim in the centre.",
+    "tactical_consequences": "The line features: capture.",
+    "advantages": [
+     "Engine evaluation +0.45 for white."
+    ],
+    "disadvantages": [
+     "About 0.11 pawns weaker than Bb5."
+    ]
+   },
+   {
+    "san": "Bc4",
+    "strategic_purpose": "It develops the bishop and centralises the bishop.",
+    "tactical_consequences": "No forcing tactics in the first moves of the line.",
+    "advantages": [
+     "Engine evaluation +0.30 for white."
+    ],
+    "disadvantages": [
+     "About 0.26 pawns weaker than Bb5."
+    ]
+   }
+  ],
+  "long_term_plan": "Central control is balanced.",
+  "weaknesses": [],
+  "confidence": "medium",
+  "uncertainty_notes": [
+   "Generated offline from engine and board facts using templates; enable Claude for a coach-style explanation."
+  ]
+ },
+ "validation": {
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "unverified_moves": []
+ }
+}

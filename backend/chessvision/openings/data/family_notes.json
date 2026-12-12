@@ -1,0 +1,91 @@
+{
+  "_about": "Hand-written general notes for major opening families, used only when the identified opening's family matches exactly. Families not listed here get no notes (nothing is invented).",
+  "Sicilian Defense": {
+    "ideas": ["Black trades a wing pawn (c-pawn) for White's central d-pawn, creating an asymmetrical structure.", "Black often seeks queenside counterplay along the half-open c-file.", "White frequently gains space and development, often aiming for a kingside initiative."],
+    "tactical_themes": ["Sacrifices on d5, e6 or b5 against Black's centre and king", "Exchange sacrifices on c3 by Black", "Opposite-side castling pawn storms"]
+  },
+  "French Defense": {
+    "ideas": ["Black builds a solid e6-d5 chain and challenges White's centre with ...c5 and ...f6.", "White often gains kingside space; Black's light-squared bishop can be passive."],
+    "tactical_themes": ["Pressure against d4 from ...c5, ...Nc6 and ...Qb6", "Bishop sacrifices on h7 when Black castles kingside"]
+  },
+  "Caro-Kann Defense": {
+    "ideas": ["Black supports ...d5 with ...c6, keeping a sound pawn structure.", "Black often develops the light-squared bishop outside the pawn chain before ...e6."],
+    "tactical_themes": ["Pins and pressure along the e-file", "Queenside pressure with ...Qb6 in some lines"]
+  },
+  "Ruy Lopez": {
+    "ideas": ["White pressures the e5 pawn indirectly by targeting its defender on c6.", "Typical long-term plans include d4 for White and queenside expansion for Black."],
+    "tactical_themes": ["The Noah's Ark trap pattern against the b3 bishop", "Tension on e5 and pins along the a4-e8 diagonal"]
+  },
+  "Italian Game": {
+    "ideas": ["Quick development aiming the bishop at f7.", "Modern treatments are slow manoeuvring games with c3, d3 and a later d4."],
+    "tactical_themes": ["Attacks on f7/f2", "Central pawn breaks with d4 or ...d5"]
+  },
+  "Queen's Gambit": {
+    "ideas": ["White offers the c-pawn to deflect Black's d-pawn from the centre.", "Central tension between c4 and d5 shapes the middlegame."],
+    "tactical_themes": ["Pins of the f6 knight with Bg5", "Minority attack in Carlsbad structures"]
+  },
+  "Queen's Gambit Declined": {
+    "ideas": ["Black keeps a strong point on d5 at the cost of some bishop activity.", "Carlsbad structures often lead to a minority attack for White."],
+    "tactical_themes": ["Pins on the f6 knight", "Freeing breaks ...c5 or ...e5 for Black"]
+  },
+  "Queen's Gambit Accepted": {
+    "ideas": ["Black takes on c4 and plans to return the pawn while freeing the position with ...c5 or ...e5."],
+    "tactical_themes": ["Pressure along the c-file", "Isolated queen's pawn positions"]
+  },
+  "Slav Defense": {
+    "ideas": ["Black supports d5 with ...c6 while keeping the c8 bishop free to develop."],
+    "tactical_themes": ["Fights over the e4 square", "Pawn grabs on c4 followed by ...b5"]
+  },
+  "King's Indian Defense": {
+    "ideas": ["Black lets White build a broad centre, then attacks it with ...e5 or ...c5.", "In closed centres, White usually plays on the queenside and Black on the kingside."],
+    "tactical_themes": ["Kingside pawn storms with ...f5-f4", "Sacrifices around the white king"]
+  },
+  "Nimzo-Indian Defense": {
+    "ideas": ["Black pins the c3 knight to control e4 and may give up the bishop pair to double White's c-pawns."],
+    "tactical_themes": ["Pins along the a5-e1 diagonal", "Play against doubled c-pawns"]
+  },
+  "English Opening": {
+    "ideas": ["White controls d5 from the flank and often fianchettoes the king's bishop.", "Play is frequently positional, with reversed Sicilian structures."],
+    "tactical_themes": ["Long-diagonal pressure from a g2 bishop", "Queenside expansion with b4"]
+  },
+  "Scandinavian Defense": {
+    "ideas": ["Black immediately challenges e4; the queen often recaptures on d5 and relocates with tempo loss."],
+    "tactical_themes": ["Tempo gains against an early black queen", "Pins of the f6 knight"]
+  },
+  "Pirc Defense": {
+    "ideas": ["Black allows a broad white centre and counterattacks it from a distance with a fianchetto."],
+    "tactical_themes": ["White kingside attacks with f4 and e5", "Central breaks ...e5 or ...c5"]
+  },
+  "Dutch Defense": {
+    "ideas": ["Black fights for e4 with ...f5, often aiming for kingside play."],
+    "tactical_themes": ["Weaknesses on the e8-h5 diagonal", "Kingside attacks with ...Qe8-h5 in Stonewall-type setups"]
+  },
+  "Scotch Game": {
+    "ideas": ["White opens the centre early with d4, freeing piece play."],
+    "tactical_themes": ["Pressure against f7 and the e-file", "Double attacks after early central exchanges"]
+  },
+  "Petrov's Defense": {
+    "ideas": ["Black mirrors White's knight move, counterattacking e4 and aiming for a solid symmetrical game."],
+    "tactical_themes": ["Pins along the e-file", "Traps after an early ...Nxe4"]
+  },
+  "King's Gambit": {
+    "ideas": ["White sacrifices the f-pawn to deflect the e5 pawn and open the f-file for rapid development."],
+    "tactical_themes": ["Attacks on f7 along the opened f-file", "Exposed white king on the e1-h4 diagonal"]
+  },
+  "Alekhine Defense": {
+    "ideas": ["Black provokes White's pawns forward to attack them later."],
+    "tactical_themes": ["Undermining breaks against an overextended centre"]
+  },
+  "Grünfeld Defense": {
+    "ideas": ["Black lets White build a centre and attacks it with pieces and ...c5, using the g7 bishop."],
+    "tactical_themes": ["Pressure along the long a1-h8 diagonal", "Pins and pressure against d4"]
+  },
+  "Catalan Opening": {
+    "ideas": ["White combines d4/c4 with a g2 fianchetto, pressuring the long diagonal and the queenside."],
+    "tactical_themes": ["Long-diagonal pressure against b7 and a8", "Pawn sacrifices on c4 for initiative"]
+  },
+  "London System": {
+    "ideas": ["White sets up d4, Bf4 and e3 with a solid, flexible structure."],
+    "tactical_themes": ["Kingside attacks with the knight on e5", "Queen pressure on b7 after ...c5 lines"]
+  }
+}

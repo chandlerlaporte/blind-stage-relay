@@ -1,0 +1,67 @@
+{
+ "app": "ChessVision AI",
+ "version": "1.0.0",
+ "uptime_s": 1.1,
+ "engine": {
+  "running": true,
+  "name": "Stockfish 18",
+  "path": "resources/stockfish/bin/stockfish-linux-x86-64-avx2",
+  "error": null,
+  "restarts": 0,
+  "options": {
+   "Threads": 2,
+   "Hash": 128
+  }
+ },
+ "ai": {
+  "available": false,
+  "reason": "no_api_key",
+  "message": "No Claude API key is configured (demo mode)."
+ },
+ "safety": {
+  "locked": false,
+  "lockout_remaining_s": 0.0,
+  "last_live_game": null,
+  "guardian": {
+   "available": false,
+   "running": false,
+   "last_scan": null,
+   "windows_scanned": 0,
+   "live_game_windows": 0
+  },
+  "policy": "fail-closed"
+ },
+ "watch": {
+  "running": false,
+  "region": null,
+  "started_at": null,
+  "frames": 0,
+  "recognitions": 0,
+  "last_status": null,
+  "last_fen": null,
+  "last_confidence": null,
+  "last_context": null,
+  "last_decision": null,
+  "last_error": null,
+  "moves_seen": 0
+ },
+ "vision": {
+  "generic_templates": 24,
+  "active_profile_id": null
+ },
+ "database": {
+  "path": "/tmp/tmph5glmpfg/chessvision.sqlite3",
+  "games": 1,
+  "positions": 16,
+  "engine_evaluations": 16,
+  "explanations": 0,
+  "openings": 3865,
+  "last_backup_age_h": 0.00028724928696950274
+ },
+ "cache": {
+  "engine_runs": 16,
+  "cache_hits_memory": 2,
+  "cache_hits_db": 0
+ },
+ "setup_complete": false
+}

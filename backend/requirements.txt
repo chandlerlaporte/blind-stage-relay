@@ -1,0 +1,12 @@
+# Runtime dependencies, pinned to the versions the test suite was run against.
+fastapi==0.168.0
+uvicorn==0.56.0
+websockets==17.4
+httptools==0.9.0
+chess==1.11.2
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+pydantic==2.14.4
+anthropic==2.20.0
+mss==10.2.0
+pillow==13.0.0

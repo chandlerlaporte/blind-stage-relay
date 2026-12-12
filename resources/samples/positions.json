@@ -1,0 +1,9 @@
+[
+  {"name": "Starting position", "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "note": "The initial position."},
+  {"name": "Italian Game", "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4", "note": "Classical development after 3...Bc5."},
+  {"name": "Fried Liver attack", "fen": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6", "note": "White can sacrifice on f7."},
+  {"name": "Back-rank mate in one", "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1", "note": "Ra8# ends the game."},
+  {"name": "Lucena position", "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1", "note": "A fundamental rook endgame win."},
+  {"name": "Philidor position", "fen": "4k3/8/8/3PK3/8/8/r7/7R b - - 0 1", "note": "A fundamental rook endgame draw for the defender."},
+  {"name": "Knight fork", "fen": "r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1", "note": "Nc7+ forks the king and the rook."}
+]
