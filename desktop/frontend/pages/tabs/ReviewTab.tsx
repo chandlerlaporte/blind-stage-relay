@@ -1,17 +1,102 @@
-/** Game Review: PGN import, library, engine review with eval graph, move grades and a Claude summary. */
-import { ArrowLeft, Bot, ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, FileText, FileUp, Library, Play, Sparkles, Trash2, X } from "lucide-react";
+/** Game Review: import (PGN or your finished online games), library, and a coach-style engine review. */
+import { ArrowLeft, Bot, ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, FileText, FileUp, Library, Play, RefreshCw, SkipBack, SkipForward, Sparkles, Trash2, X, Zap } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { Arrow, Board } from "../../components/Board";
 import { TableToggle } from "../../components/charts";
-import { CategoryBadge, EvalGraph, EvalTable, MoveList } from "../../components/review";
+import { CoachCard, EvalGraph, EvalTable, GradeTable, MoveList } from "../../components/review";
 import { Badge, Button, cx, Empty, IconButton, inputCls, Panel, Spinner } from "../../components/ui";
 import { useApp } from "../../hooks/useApp";
 import { uciSquares } from "../../lib/chess";
 import { ApiError } from "../../services/api";
-import type { ExplanationResult, GameDetail, GameRow, ReviewExplanation, ReviewJob } from "../../services/types";
+import type { ExplanationResult, GameDetail, GameRow, OnlineImportResult, OnlineSite, ReviewExplanation, ReviewJob, ReviewMove } from "../../services/types";
 
 const MAX_PGN = 2_000_000;
+
+const SITE_LABEL: Record<OnlineSite, string> = { chesscom: "Chess.com", lichess: "Lichess" };
+const USERNAME_RE = /^[A-Za-z0-9_-]{2,30}$/;
+
+/** One-click import of your latest finished games from the sites' public game archives. */
+function OnlineGamesPanel({ onImported }: { onImported: (r: OnlineImportResult, openNewest: boolean) => void }) {
+  const { api, settings, updateSettings } = useApp();
+  const initialSite: OnlineSite = settings?.lichess_username && !settings?.chesscom_username ? "lichess" : "chesscom";
+  const [site, setSite] = useState<OnlineSite>(initialSite);
+  const saved = site === "chesscom" ? settings?.chesscom_username ?? "" : settings?.lichess_username ?? "";
+  const [name, setName] = useState(saved);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ tone: "good" | "bad"; text: string } | null>(null);
+  useEffect(() => setName(saved), [saved]);
+  const valid = USERNAME_RE.test(name.trim());
+
+  const run = async (openNewest: boolean) => {
+    if (!api || !valid) return;
+    const user = name.trim();
+    setBusy(true);
+    setMsg(null);
+    try {
+      if (user !== saved) await updateSettings(site === "chesscom" ? { chesscom_username: user } : { lichess_username: user });
+      const r = await api.importOnline(site, user, 10);
+      if (!r.games.length) setMsg({ tone: "bad", text: `No finished games found for ${user} on ${SITE_LABEL[site]}.` });
+      else setMsg({ tone: "good", text: `${r.imported} new game${r.imported === 1 ? "" : "s"} from ${SITE_LABEL[site]}${r.duplicates ? `, ${r.duplicates} already in the library` : ""}.` });
+      onImported(r, openNewest);
+    } catch (err) {
+      setMsg({ tone: "bad", text: err instanceof Error ? err.message : String(err) });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const auto = settings?.auto_import_minutes ?? 0;
+  return (
+    <Panel title="My games">
+      <div className="flex items-center gap-1" role="radiogroup" aria-label="Site">
+        {(["chesscom", "lichess"] as const).map((k) => (
+          <button
+            key={k}
+            type="button"
+            role="radio"
+            aria-checked={site === k}
+            onClick={() => setSite(k)}
+            className={cx("rounded-md border px-2 py-0.5 text-[12px]", site === k ? "border-series/60 bg-series/15 text-ink" : "border-line text-ink-2 hover:text-ink")}
+          >
+            {SITE_LABEL[k]}
+          </button>
+        ))}
+      </div>
+      <div className="mt-1.5 flex gap-1.5">
+        <input
+          aria-label={`${SITE_LABEL[site]} username`}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && void run(true)}
+          placeholder={`${SITE_LABEL[site]} username`}
+          autoComplete="off"
+          spellCheck={false}
+          className={cx(inputCls, "min-w-0 flex-1")}
+        />
+        <Button size="sm" variant="primary" disabled={!valid || busy} onClick={() => void run(true)} data-testid="review-latest">
+          {busy ? <Spinner /> : <Zap size={13} aria-hidden />} Review my latest game
+        </Button>
+      </div>
+      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <Button size="sm" variant="ghost" disabled={!valid || busy} onClick={() => void run(false)}>
+          <RefreshCw size={12} aria-hidden /> Get recent games
+        </Button>
+        <label className="flex items-center gap-1.5 text-[11.5px] text-ink-2">
+          <input
+            type="checkbox"
+            checked={auto > 0}
+            disabled={!valid}
+            onChange={(e) => void updateSettings({ auto_import_minutes: e.target.checked ? 5 : 0, ...(name.trim() !== saved && valid ? (site === "chesscom" ? { chesscom_username: name.trim() } : { lichess_username: name.trim() }) : {}) })}
+          />
+          Check for new games every 5 minutes and review them
+        </label>
+      </div>
+      {msg && <div className={cx("mt-1.5 text-[11.5px]", msg.tone === "good" ? "text-good" : "text-bad")}>{msg.text}</div>}
+      <div className="mt-1 text-[10.5px] text-ink-3">Uses {SITE_LABEL[site]}'s public game archive: finished games only, no password or login.</div>
+    </Panel>
+  );
+}
 
 function ImportPanel({ onImported }: { onImported: (ids: number[]) => void }) {
   const { api } = useApp();
@@ -44,7 +129,7 @@ function ImportPanel({ onImported }: { onImported: (ids: number[]) => void }) {
   };
 
   return (
-    <Panel title="Import games">
+    <Panel title="Import PGN">
       <textarea
         aria-label="PGN text"
         value={text}
@@ -108,7 +193,7 @@ function GameLibrary({ games, onOpen, onDelete }: { games: GameRow[]; onOpen: (i
   );
 }
 
-function ReviewSummary({ result, loading, onRun, aiAvailable }: { result: ExplanationResult<ReviewExplanation> | null; loading: boolean; onRun: (offline: boolean) => void; aiAvailable: boolean }) {
+function ReviewSummary({ result, loading, onRun, aiAvailable, onJump }: { result: ExplanationResult<ReviewExplanation> | null; loading: boolean; onRun: (offline: boolean) => void; aiAvailable: boolean; onJump?: (ply: number) => void }) {
   if (!result)
     return (
       <div className="flex flex-wrap gap-2">
@@ -142,7 +227,7 @@ function ReviewSummary({ result, loading, onRun, aiAvailable }: { result: Explan
         <ul className="space-y-1">
           {e.strongest_moments.map((m) => (
             <li key={m.ply}>
-              <span className="font-semibold text-good">{m.san}</span> {m.explanation}
+              <button type="button" className="font-semibold text-good hover:underline" onClick={() => onJump?.(m.ply)}>{m.san}</button> {m.explanation}
             </li>
           ))}
         </ul>,
@@ -152,7 +237,7 @@ function ReviewSummary({ result, loading, onRun, aiAvailable }: { result: Explan
         <ul className="space-y-1">
           {e.key_mistakes.map((m) => (
             <li key={m.ply}>
-              <span className="font-semibold text-bad">{m.san}</span>
+              <button type="button" className="font-semibold text-bad hover:underline" onClick={() => onJump?.(m.ply)}>{m.san}</button>
               {m.better && <span className="text-ink-2"> (better {m.better})</span>} {m.explanation}
             </li>
           ))}
@@ -164,7 +249,7 @@ function ReviewSummary({ result, loading, onRun, aiAvailable }: { result: Explan
           <ul className="space-y-1">
             {e.missed_opportunities.map((m) => (
               <li key={m.ply}>
-                <span className="font-semibold text-gold">{m.missed}</span> {m.explanation}
+                <button type="button" className="font-semibold text-gold hover:underline" onClick={() => onJump?.(m.ply)}>{m.missed}</button> {m.explanation}
               </li>
             ))}
           </ul>,
@@ -187,29 +272,54 @@ function ReviewSummary({ result, loading, onRun, aiAvailable }: { result: Explan
   );
 }
 
-function GameView({ detail, onBack, onReload }: { detail: GameDetail; onBack: () => void; onReload: () => Promise<void> }) {
+const KEY_CATEGORIES = new Set(["blunder", "mistake", "inaccuracy", "brilliant", "strong"]);
+const isKeyMove = (m: ReviewMove) => KEY_CATEGORIES.has(m.category) || m.missed_tactic;
+
+function GameView({ detail, onBack, onReload, autoStart }: { detail: GameDetail; onBack: () => void; onReload: () => Promise<void>; autoStart?: boolean }) {
   const { api, status, locked } = useApp();
   const review = detail.review;
   const maxPly = detail.moves.length;
   const [ply, setPly] = useState(maxPly);
   const [job, setJob] = useState<ReviewJob | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [waiting, setWaiting] = useState(false);
   const [table, setTable] = useState(false);
   const [summary, setSummary] = useState<ExplanationResult<ReviewExplanation> | null>(null);
   const [summaryLoading, setSummaryLoading] = useState(false);
   const [orientation, setOrientation] = useState<"white" | "black">("white");
+  const startedRef = useRef(false);
 
   useEffect(() => setPly(review ? 0 : maxPly), [detail.game.id, review, maxPly]);
+  useEffect(() => setSummary(null), [detail.game.id, review]);
 
-  const start = async (force = false) => {
-    if (!api) return;
-    setErr(null);
-    try {
-      setJob(await api.startReview(detail.game.id, force));
-    } catch (e) {
-      setErr(e instanceof ApiError ? e.message : String(e));
-    }
-  };
+  const start = useCallback(
+    async (force = false) => {
+      if (!api) return;
+      setErr(null);
+      try {
+        setJob(await api.startReview(detail.game.id, force));
+        setWaiting(false);
+      } catch (e) {
+        setErr(e instanceof ApiError ? e.message : String(e));
+      }
+    },
+    [api, detail.game.id],
+  );
+
+  // "Review my latest game" opens the game with autoStart: begin at once (or as soon as allowed).
+  useEffect(() => {
+    if (!autoStart || review || startedRef.current || !status?.engine.running) return;
+    startedRef.current = true;
+    if (locked) setWaiting(true);
+    else void start();
+  }, [autoStart, review, status?.engine.running, locked, start]);
+
+  // A review refused by the fair-play gate waits for the lockout to end, then starts by itself.
+  useEffect(() => {
+    if (!waiting || locked) return;
+    const t = setTimeout(() => void start(), 1500);
+    return () => clearTimeout(t);
+  }, [waiting, locked, start]);
 
   useEffect(() => {
     if (!api || !job || !["queued", "running"].includes(job.status)) return;
@@ -218,27 +328,39 @@ function GameView({ detail, onBack, onReload }: { detail: GameDetail; onBack: ()
         const j = await api.reviewJob(job.id);
         setJob(j);
         if (j.status === "complete") await onReload();
-        if (j.status === "failed" || j.status === "blocked") setErr(j.message);
+        if (j.status === "blocked") setWaiting(true);
+        if (j.status === "failed") setErr(j.message);
       } catch (e) {
         setErr(String(e));
       }
-    }, 600);
+    }, 500);
     return () => clearTimeout(t);
   }, [api, job, onReload]);
 
-  const runSummary = async (offline: boolean) => {
-    if (!api) return;
-    setSummaryLoading(true);
-    try {
-      setSummary(await api.explainReview(detail.game.id, offline));
-    } catch (e) {
-      setErr(e instanceof Error ? e.message : String(e));
-    } finally {
-      setSummaryLoading(false);
-    }
-  };
+  const runSummary = useCallback(
+    async (offline: boolean) => {
+      if (!api) return;
+      setSummaryLoading(true);
+      try {
+        setSummary(await api.explainReview(detail.game.id, offline));
+      } catch (e) {
+        setErr(e instanceof Error ? e.message : String(e));
+      } finally {
+        setSummaryLoading(false);
+      }
+    },
+    [api, detail.game.id],
+  );
+  // The offline game summary is free and instant, so it loads with the review.
+  useEffect(() => {
+    if (review && !summary && !summaryLoading) void runSummary(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [review]);
 
   const go = useCallback((p: number) => setPly(Math.max(0, Math.min(maxPly, p))), [maxPly]);
+  const keyPlies = useMemo(() => (review ? review.moves.filter(isKeyMove).map((m) => m.ply) : []), [review]);
+  const nextKey = keyPlies.find((p) => p > ply);
+  const prevKey = [...keyPlies].reverse().find((p) => p < ply);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.closest("input,textarea,select")) return;
@@ -246,28 +368,37 @@ function GameView({ detail, onBack, onReload }: { detail: GameDetail; onBack: ()
       else if (e.key === "ArrowRight") go(ply + 1);
       else if (e.key === "Home") go(0);
       else if (e.key === "End") go(maxPly);
+      else if (e.key === "ArrowDown" && nextKey !== undefined) go(nextKey);
+      else if (e.key === "ArrowUp" && prevKey !== undefined) go(prevKey);
       else return;
       e.preventDefault();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, ply, maxPly]);
+  }, [go, ply, maxPly, nextKey, prevKey]);
 
   const move = ply > 0 ? detail.moves[ply - 1] : null;
   const rmove = ply > 0 ? review?.moves[ply - 1] : undefined;
   const fen = move ? move.fen_after : detail.start_fen;
   const arrows = useMemo<Arrow[]>(() => {
     const out: Arrow[] = [];
-    if (rmove && rmove.best_uci && rmove.best_uci !== rmove.uci && !["book", "best"].includes(rmove.category)) {
+    if (!rmove) return out;
+    if (rmove.best_uci && rmove.best_uci !== rmove.uci && !["book", "best", "brilliant", "strong"].includes(rmove.category)) {
       const b = uciSquares(rmove.best_uci);
-      if (b) out.push({ ...b, color: "#53c556", opacity: 0.55, width: 0.75, dashed: true });
+      if (b) out.push({ ...b, color: "#53c556", opacity: 0.7, width: 0.8 });
+    }
+    if (rmove.reply_uci && ["inaccuracy", "mistake", "blunder"].includes(rmove.category)) {
+      const r = uciSquares(rmove.reply_uci);
+      if (r) out.push({ ...r, color: "#dc3c3d", opacity: 0.6, width: 0.7, dashed: true });
     }
     return out;
   }, [rmove]);
   const played = move ? uciSquares(move.uci) : null;
-  const highlights = played ? [played.from, played.to].map((s) => ({ square: s, color: "rgba(224,179,65,0.35)" })) : [];
+  const highlights = played ? [played.from, played.to].map((sq) => ({ square: sq, color: "rgba(224,179,65,0.35)" })) : [];
   const g = detail.game;
   const running = job && ["queued", "running"].includes(job.status);
+  const whiteName = g.white ?? "White";
+  const blackName = g.black ?? "Black";
 
   return (
     <div className="space-y-2.5">
@@ -277,8 +408,8 @@ function GameView({ detail, onBack, onReload }: { detail: GameDetail; onBack: ()
         </IconButton>
         <div className="min-w-0 flex-1">
           <div className="truncate text-[13px] font-semibold">
-            {g.white ?? "?"}
-            {g.white_elo ? ` (${g.white_elo})` : ""} – {g.black ?? "?"}
+            {whiteName}
+            {g.white_elo ? ` (${g.white_elo})` : ""} – {blackName}
             {g.black_elo ? ` (${g.black_elo})` : ""} <span className="text-ink-2">{g.result}</span>
           </div>
           <div className="truncate text-[11px] text-ink-3">{[g.event, g.site, g.date, review?.opening ? `${review.opening.eco} ${review.opening.name}` : g.opening_name].filter(Boolean).join(" · ")}</div>
@@ -304,37 +435,42 @@ function GameView({ detail, onBack, onReload }: { detail: GameDetail; onBack: ()
             {ply}/{maxPly}
           </span>
         </div>
-        <Button size="sm" variant="ghost" onClick={() => setOrientation(orientation === "white" ? "black" : "white")}>
-          Flip
-        </Button>
+        <div className="flex items-center gap-0.5">
+          {review && (
+            <>
+              <IconButton label="Previous key moment" onClick={() => prevKey !== undefined && go(prevKey)} disabled={prevKey === undefined}>
+                <SkipBack size={14} />
+              </IconButton>
+              <Button size="sm" variant="ghost" onClick={() => nextKey !== undefined && go(nextKey)} disabled={nextKey === undefined} data-testid="next-key">
+                Next key moment <SkipForward size={13} aria-hidden />
+              </Button>
+            </>
+          )}
+          <Button size="sm" variant="ghost" onClick={() => setOrientation(orientation === "white" ? "black" : "white")}>
+            Flip
+          </Button>
+        </div>
       </div>
 
-      {rmove && (
-        <div className="rounded-lg border border-line bg-panel-2/70 px-3 py-2 text-[12px]" data-testid="move-detail">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-semibold">
-              {rmove.move_number}
-              {rmove.color === "white" ? "." : "..."} {rmove.san}
-            </span>
-            <CategoryBadge category={rmove.category} />
-            {rmove.missed_tactic && <CategoryBadge category="missed_tactic" />}
-            <span className="tabular text-ink-2">
-              {rmove.eval_before_text} → {rmove.eval_after_text}
-            </span>
-          </div>
-          {rmove.best_san && rmove.best_san !== rmove.san && !["book"].includes(rmove.category) && (
-            <div className="mt-1 text-ink-2">
-              Engine preferred <span className="font-semibold text-ink">{rmove.best_san}</span> ({rmove.best_eval_text}){rmove.best_line_san.length > 1 && <span className="text-ink-3">: {rmove.best_line_san.slice(0, 6).join(" ")}</span>}
-            </div>
-          )}
-          {rmove.motif && <div className="mt-0.5 text-gold">{rmove.motif.replace(/_/g, " ")}</div>}
+      {rmove && <CoachCard move={rmove} onJump={go} />}
+      {review && ply === 0 && (
+        <div className="rounded-lg border border-line bg-panel-2/70 px-3 py-2 text-[12.5px] leading-relaxed" data-testid="review-intro">
+          {summary ? summary.explanation.overview : summaryLoading ? <span className="text-ink-2">Writing the summary…</span> : null}
+          <div className="mt-1 text-[11px] text-ink-3">Step through the moves with → or jump between key moments with ↓ / ↑.</div>
         </div>
       )}
 
       {!review && (
         <Panel title="Engine review">
-          {locked ? (
-            <div className="text-[12px] text-ink-2">Reviews are paused while a live online game is detected.</div>
+          {waiting || (locked && !running) ? (
+            <div className="space-y-1 text-[12px] text-ink-2" aria-live="polite" data-testid="review-waiting">
+              <div className="flex items-center gap-2">
+                <Spinner /> Waiting for the live-game lockout to end…
+              </div>
+              <div className="text-[11px] text-ink-3">
+                A chess site's play page was visible{status?.safety.lockout_remaining_s ? ` (${Math.ceil(status.safety.lockout_remaining_s)} s left)` : ""}. The review starts by itself two minutes after no live game is on screen; leave the play page (for example, open your game archive) to start sooner.
+              </div>
+            </div>
           ) : running ? (
             <div className="space-y-1.5" aria-live="polite">
               <div className="flex items-center gap-2 text-[12px] text-ink-2">
@@ -358,61 +494,22 @@ function GameView({ detail, onBack, onReload }: { detail: GameDetail; onBack: ()
 
       {review && (
         <>
-          <div className="grid grid-cols-2 gap-2">
-            {(["white", "black"] as const).map((side) => {
-              const s = review.summary[side];
-              return (
-                <div key={side} className="rounded-lg border border-line bg-panel-2/70 px-2.5 py-2">
-                  <div className="text-[10.5px] uppercase tracking-wider text-ink-3">{side === "white" ? g.white ?? "White" : g.black ?? "Black"}</div>
-                  <div className="tabular text-[18px] font-semibold">{s.accuracy !== null ? `${s.accuracy.toFixed(1)}%` : "-"}</div>
-                  <div className="tabular text-[11px] text-ink-2">accuracy · ACPL {s.acpl?.toFixed(0) ?? "-"}</div>
-                  <div className="mt-1 flex flex-wrap gap-1">
-                    {(["blunder", "mistake", "inaccuracy"] as const).map((c) =>
-                      s.counts[c] ? (
-                        <span key={c} className="flex items-center gap-0.5 text-[11px]">
-                          <CategoryBadge category={c} compact /> {s.counts[c]}
-                        </span>
-                      ) : null,
-                    )}
-                    {s.counts.missed_tactic ? (
-                      <span className="flex items-center gap-0.5 text-[11px]">
-                        <CategoryBadge category="missed_tactic" compact /> {s.counts.missed_tactic}
-                      </span>
-                    ) : null}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <Panel title="Game report">
+            <GradeTable review={review} white={whiteName} black={blackName} />
+          </Panel>
           <Panel title="Evaluation" right={<TableToggle table={table} onChange={setTable} />}>
             {table ? <EvalTable review={review} /> : <EvalGraph review={review} selected={ply} onSelect={go} />}
           </Panel>
-          {review.critical_moments.length > 0 && (
-            <Panel title="Turning points">
-              <ul className="space-y-1 text-[12px]">
-                {review.critical_moments.map((c) => (
-                  <li key={c.ply}>
-                    <button type="button" className="flex items-center gap-1.5 hover:text-ink" onClick={() => go(c.ply)}>
-                      <span className="tabular w-10 text-ink-3">ply {c.ply}</span>
-                      <span className="font-semibold">{c.san}</span>
-                      <span className="text-ink-2">({c.color})</span>
-                      <span className="tabular text-ink-3">swing {Math.abs(c.swing).toFixed(0)}%</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </Panel>
-          )}
           <Panel title="Moves">
             <div className="max-h-64 overflow-auto pr-1">
               <MoveList moves={review.moves} selected={ply} onSelect={go} />
             </div>
           </Panel>
           <Panel title="Coach's summary">
-            <ReviewSummary result={summary} loading={summaryLoading} onRun={(o) => void runSummary(o)} aiAvailable={!!status?.ai.available} />
+            <ReviewSummary result={summary} loading={summaryLoading} onRun={(o) => void runSummary(o)} aiAvailable={!!status?.ai.available} onJump={go} />
           </Panel>
           <div className="text-[10.5px] text-ink-3">
-            Reviewed by {review.engine} at depth {review.config.depth}. Grades come only from changes in the engine's evaluation.{" "}
+            Reviewed by {review.engine} at depth {review.config.depth}. Grades come only from changes in the engine's evaluation; comments restate the engine's lines.{" "}
             <button type="button" className="underline hover:text-ink-2" onClick={() => void start(true)}>
               Review again
             </button>
@@ -423,11 +520,17 @@ function GameView({ detail, onBack, onReload }: { detail: GameDetail; onBack: ()
   );
 }
 
+const AUTO_SITES: OnlineSite[] = ["chesscom", "lichess"];
+
 export function ReviewTab() {
-  const { api, connected } = useApp();
+  const { api, connected, settings } = useApp();
   const [games, setGames] = useState<GameRow[]>([]);
   const [detail, setDetail] = useState<GameDetail | null>(null);
+  const [autoStart, setAutoStart] = useState(false);
   const [loadErr, setLoadErr] = useState<string | null>(null);
+  const [notice, setNotice] = useState<{ id: number; text: string } | null>(null);
+  const detailRef = useRef<GameDetail | null>(null);
+  detailRef.current = detail;
 
   const refresh = useCallback(async () => {
     if (!api) return;
@@ -443,10 +546,12 @@ export function ReviewTab() {
   }, [connected, refresh]);
 
   const open = useCallback(
-    async (id: number) => {
+    async (id: number, start = false) => {
       if (!api) return;
       try {
-        setDetail(await api.game(id));
+        const d = await api.game(id);
+        setAutoStart(start && !d.review);
+        setDetail(d);
       } catch (e) {
         setLoadErr(e instanceof Error ? e.message : String(e));
       }
@@ -454,19 +559,75 @@ export function ReviewTab() {
     [api],
   );
 
+  const onOnline = useCallback(
+    (r: OnlineImportResult, openNewest: boolean) => {
+      void refresh();
+      if (openNewest && r.newest_id !== null) void open(r.newest_id, true);
+    },
+    [open, refresh],
+  );
+
+  // Optional background check for newly finished games while this tab is open.
+  const minutes = settings?.auto_import_minutes ?? 0;
+  useEffect(() => {
+    if (!api || !connected || minutes <= 0) return;
+    const accounts = AUTO_SITES.map((site) => ({ site, user: site === "chesscom" ? settings?.chesscom_username : settings?.lichess_username })).filter((a) => a.user);
+    if (!accounts.length) return;
+    let stopped = false;
+    const tick = async () => {
+      for (const a of accounts) {
+        try {
+          const r = await api.importOnline(a.site, a.user as string, 5);
+          if (stopped || !r.imported || r.newest_id === null) continue;
+          await refresh();
+          const newest = r.games[0];
+          if (!detailRef.current && settings?.auto_review_new_games) void open(r.newest_id, true);
+          else setNotice({ id: r.newest_id, text: `New game: ${newest.white ?? "?"} – ${newest.black ?? "?"} ${newest.result}` });
+        } catch {
+          /* offline or rate limited: try again next time */
+        }
+      }
+    };
+    void tick();
+    const t = setInterval(() => void tick(), minutes * 60_000);
+    return () => {
+      stopped = true;
+      clearInterval(t);
+    };
+  }, [api, connected, minutes, settings?.chesscom_username, settings?.lichess_username, settings?.auto_review_new_games, open, refresh]);
+
+  const noticeBar = notice && (
+    <div className="flex items-center gap-2 rounded-md border border-series/40 bg-series/10 px-2.5 py-1.5 text-[12px]" role="status">
+      <span className="min-w-0 flex-1 truncate">{notice.text}</span>
+      <Button size="sm" variant="primary" onClick={() => { const id = notice.id; setNotice(null); void open(id, true); }}>
+        Review
+      </Button>
+      <IconButton label="Dismiss" onClick={() => setNotice(null)}>
+        <X size={12} />
+      </IconButton>
+    </div>
+  );
+
   if (detail)
     return (
-      <GameView
-        detail={detail}
-        onBack={() => {
-          setDetail(null);
-          void refresh();
-        }}
-        onReload={() => open(detail.game.id)}
-      />
+      <div className="space-y-2.5">
+        {noticeBar}
+        <GameView
+          detail={detail}
+          autoStart={autoStart}
+          onBack={() => {
+            setDetail(null);
+            setAutoStart(false);
+            void refresh();
+          }}
+          onReload={() => open(detail.game.id)}
+        />
+      </div>
     );
   return (
     <div className="space-y-2.5">
+      {noticeBar}
+      <OnlineGamesPanel onImported={onOnline} />
       <ImportPanel
         onImported={(ids) => {
           void refresh();

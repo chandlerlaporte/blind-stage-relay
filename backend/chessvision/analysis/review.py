@@ -14,12 +14,16 @@ from ..chesscore.features import game_phase
 from ..chesscore.notation import cp_for_graph, win_probability
 from ..chesscore.tactics import line_motifs, material_points, move_motifs
 from ..database import Repositories
-from .classification import NEGATIVE, classify, move_accuracy
+from .classification import NEGATIVE, classify, game_accuracy, move_accuracy
+from .commentary import describe_move
 from .service import AnalysisBlocked, AnalysisService
 
 log = logging.getLogger(__name__)
 
 ONLINE_SITE_HINTS = ("chess.com", "lichess", "chess24", "playok", "chesskid")
+# Bumped when the review format changes; older stored reviews are rebuilt (engine
+# evaluations come from the cache, so this is fast).
+REVIEW_VERSION = 2
 
 
 class ReviewRefused(Exception):
@@ -125,7 +129,7 @@ class ReviewService:
             chash = self.analysis.config_hash(cfg) if self.analysis.engine.status.running else None
             if not force and chash:
                 existing = self.repos.reviews.get(job.game_id, chash)
-                if existing:
+                if existing and existing["review"].get("version", 1) >= REVIEW_VERSION:
                     job.status, job.review_id, job.message = "complete", existing["id"], "Loaded saved review."
                     return
             review = await self.review_game(job.game_id, cfg, job)
@@ -172,10 +176,13 @@ class ReviewService:
         history = [m["uci"] for m in moves]
         opening = self.analysis.book.identify(chess.Board(fens[-1]), history) if parsed["start_fen"] == chess.STARTING_FEN else None
         book_until = 0
+        book_entries: dict[int, dict] = {}
         if parsed["start_fen"] == chess.STARTING_FEN:
             for m in moves:
-                if self.repos.openings.by_epd(m["epd_after"]):
+                rows = self.repos.openings.by_epd(m["epd_after"])
+                if rows:
                     book_until = m["ply"]
+                    book_entries[m["ply"]] = max(rows, key=lambda r: r["ply_count"])
                 else:
                     break
 
@@ -191,6 +198,12 @@ class ReviewService:
             cands = before["candidates"]
             best = cands[0] if cands else None
             played_is_best = bool(best and best["uci"] == m["uci"])
+            # When the played move is one of the engine's own candidates, compare it with the
+            # best move from that same search: comparing two separate searches can make the
+            # engine's own first choice look like an error when a deeper idea is found later.
+            played_cand = next((c for c in cands if c["uci"] == m["uci"]), None)
+            if played_cand is not None and best is not None:
+                win_loss = max(0.0, best["win_probability"] - played_cand["win_probability"])
             second_gap = None
             if len(cands) > 1:
                 second_gap = max(0.0, cands[0]["win_probability"] - cands[1]["win_probability"])
@@ -226,6 +239,21 @@ class ReviewService:
                     forcing = True
                     best_motif = "missed_" + next((t for t in ("fork", "discovered_attack", "discovered_check", "double_check", "check", "capture") if t in all_types), "tactic")
             best_vs_played = (best["win_probability"] - win_after) if best else 0.0
+            reply_c = after["candidates"][0] if after["candidates"] else None
+            allows_mate = bool(
+                reply_c is not None
+                and reply_c["mate"] is not None
+                and reply_c["mate"] > 0
+                and not (best is not None and best["mate"] is not None and best["mate"] < 0)
+                and not played_is_best
+            )
+            prev_move = moves[i - 1] if i > 0 else None
+            trivial = board.legal_moves.count() <= 2 or bool(
+                prev_move
+                and board.is_capture(mv)
+                and chess.Move.from_uci(prev_move["uci"]).to_square == mv.to_square
+                and chess.Board(fens[i - 1]).is_capture(chess.Move.from_uci(prev_move["uci"]))
+            )
             category, missed = classify(
                 win_loss=win_loss,
                 played_is_best=played_is_best,
@@ -236,6 +264,8 @@ class ReviewService:
                 in_book=m["ply"] <= book_until,
                 best_is_forcing_tactic=forcing,
                 best_vs_played_gap=best_vs_played,
+                allows_mate=allows_mate,
+                trivial=trivial,
             )
             motif = None
             if category in NEGATIVE and after["candidates"]:
@@ -256,6 +286,18 @@ class ReviewService:
                     motif = "positional"
             if missed and best_motif:
                 motif = best_motif if motif in (None, "positional") else motif
+            comment = describe_move(
+                board=board,
+                uci=m["uci"],
+                category=category,
+                missed=missed,
+                before=before,
+                after=after,
+                second_gap=second_gap,
+                book_entry=book_entries.get(m["ply"]),
+                prev_category=out_moves[-1]["category"] if out_moves else None,
+                prev_board=chess.Board(fens[i - 1]) if i > 0 else None,
+            )
             cp_before = _cp_white(before) if color == "white" else -_cp_white(before)
             cp_after = _cp_white(after) if color == "white" else -_cp_white(after)
             cpl = max(0, cp_before - cp_after)
@@ -287,6 +329,9 @@ class ReviewService:
                     "best_line_san": best["pv_san"][:8] if best else [],
                     "best_eval_text": best["eval_text"] if best else None,
                     "stakes": round(second_gap or 0.0, 1),
+                    "comment": comment,
+                    "reply_san": after["candidates"][0]["san"] if after["candidates"] else None,
+                    "reply_uci": after["candidates"][0]["uci"] if after["candidates"] else None,
                     "phase": game_phase(board),
                 }
             )
@@ -294,15 +339,19 @@ class ReviewService:
         def _side(c: str) -> dict:
             s = stats[c]
             n = len(s["acc"]) or 1
-            counts = {k: sum(1 for x in out_moves if x["color"] == c and x["category"] == k) for k in ("brilliant", "strong", "best", "good", "book", "inaccuracy", "mistake", "blunder")}
+            counts = {k: sum(1 for x in out_moves if x["color"] == c and x["category"] == k) for k in ("brilliant", "strong", "best", "excellent", "good", "book", "inaccuracy", "mistake", "blunder")}
             counts["missed_tactic"] = sum(1 for x in out_moves if x["color"] == c and x["missed_tactic"])
             return {
-                "accuracy": round(sum(s["acc"]) / n, 1) if s["acc"] else None,
+                "accuracy": accuracy[c],
+                "mean_move_accuracy": round(sum(s["acc"]) / n, 1) if s["acc"] else None,
                 "acpl": round(sum(s["cpl"]) / n, 1) if s["cpl"] else None,
                 "avg_win_loss": round(sum(s["loss"]) / n, 2) if s["loss"] else None,
                 "counts": counts,
             }
 
+        accuracy = game_accuracy(
+            [round(_white_win(r), 2) for r in results], first_mover_white=chess.Board(fens[0]).turn == chess.WHITE
+        )
         graph = [{"ply": 0, "white_cp": _cp_white(results[0]), "white_win": round(_white_win(results[0]), 1)}] + [
             {"ply": mm["ply"], "white_cp": mm["white_cp_after"], "white_win": mm["white_win_after"]} for mm in out_moves
         ]
@@ -323,6 +372,7 @@ class ReviewService:
                     "black_avg_loss": round(sum(x["win_loss"] for x in ms if x["color"] == "black") / max(1, sum(1 for x in ms if x["color"] == "black")), 1),
                 }
         review = {
+            "version": REVIEW_VERSION,
             "game_id": game_id,
             "config": cfg,
             "engine": self.analysis.engine.name,
@@ -341,7 +391,7 @@ class ReviewService:
             self.repos.games.update_opening(game_id, opening["eco"], opening["name"])
         classifications = []
         for mm in out_moves:
-            if mm["category"] not in ("best", "good", "book"):
+            if mm["category"] not in ("best", "excellent", "good", "book"):
                 classifications.append({"ply": mm["ply"], "color": mm["color"], "category": mm["category"], "win_loss": mm["win_loss"], "motif": mm["motif"]})
             if mm["missed_tactic"]:
                 classifications.append({"ply": mm["ply"], "color": mm["color"], "category": "missed_tactic", "win_loss": mm["win_loss"], "motif": mm["motif"]})

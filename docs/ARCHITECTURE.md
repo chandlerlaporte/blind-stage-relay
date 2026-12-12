@@ -39,7 +39,11 @@
 
 ## Game review
 
-PGN import deduplicates games by hash. Review runs as a background job: every position is evaluated, then each move is graded with a win-percentage model. Grades are assigned only when the evaluation change supports them. Thresholds, as win-% loss for the mover: ≥ 30 blunder, ≥ 20 mistake, ≥ 10 inaccuracy. *Strong* means the engine's only good move (the second-best is ≥ 10 % worse). *Brilliant* means the top move sacrifices ≥ 2 points along the engine line while keeping ≥ 50 %, in an undecided position. *Missed tactic* means that at an inaccuracy or worse, the engine's best move started a forcing line (mate, or a check/capture line winning ≥ 2 points) worth ≥ 15 %. Unfinished online games (`Result *` from a site) are refused.
+PGN import deduplicates games by hash. Review runs as a background job: every position is evaluated, then each move is graded with a win-percentage model. Grades are assigned only when the evaluation change supports them; when the played move is one of the engine's candidates, its loss is taken from that same search. Thresholds, as win-% loss for the mover: ≥ 30 or allowing a forced mate: blunder, ≥ 20 mistake, ≥ 10 inaccuracy. *Best* is the engine's top move and *Excellent* a different move losing < 2 %. *Strong* (shown as *Great*) means the engine's only good move: the second-best is ≥ 15 % worse, and the position had more than two legal moves and was not a simple recapture. *Brilliant* means the top move sacrifices ≥ 2 points along the engine line while keeping ≥ 50 %, in an undecided position. *Missed tactic* means that at an inaccuracy or worse, the engine's best move started a forcing line (mate, or a check/capture line winning ≥ 2 points) worth ≥ 15 %. Unfinished online games (`Result *` from a site) are refused.
+
+Game accuracy follows the Lichess method (volatility-weighted mean of per-move accuracy, averaged with the harmonic mean). Each move also gets a coach comment (`analysis/commentary.py`) built only from engine lines and board facts: what the refutation wins (lines are cut where material has settled, never mid-capture or on a check), forks, pieces left loose, mates, the better move with its evaluation, pawn-structure and king-safety changes, and the book opening name. Nothing in a comment comes from a language model; Claude can still be asked for a summary on top. Reviews store a version number and older ones are rebuilt.
+
+`online/fetch.py` downloads finished games for a username from the Chess.com PubAPI (latest three monthly archives) or the Lichess export API; see [SAFETY.md](SAFETY.md) for what is and is not sent.
 
 ## REST API (all under `/api`, token required unless noted)
 
@@ -48,7 +52,7 @@ PGN import deduplicates games by hash. Review runs as a background job: every po
 | System | `GET health` (public), `GET status`, `GET/PATCH settings`, `GET engine`, `POST engine/restart`, `GET safety`, `GET safety/events`, `GET ai`, `POST ai/test`, `POST system/backup` |
 | Position | `POST position/validate`, `POST position/move`, `POST analysis`, `POST analysis/explain`, `POST openings/identify` |
 | Vision | `GET vision/monitors`, `POST vision/capture`, `POST vision/recognize-image`, `POST vision/calibrate`, `GET vision/profiles`, `POST vision/profiles/{id}/activate`, `POST vision/profiles/deactivate`, `DELETE vision/profiles/{id}`, `POST vision/watch/start`, `POST vision/watch/stop`, `GET vision/watch`, `GET vision/sample-board` |
-| Games | `POST games/import`, `GET games`, `GET/DELETE games/{id}`, `POST games/{id}/review`, `GET reviews/jobs/{id}`, `POST reviews/jobs/{id}/cancel`, `GET games/{id}/review`, `POST games/{id}/review/explain`, `GET stats`, `GET samples/pgn` |
+| Games | `POST games/import`, `POST games/import/online`, `GET games`, `GET/DELETE games/{id}`, `POST games/{id}/review`, `GET reviews/jobs/{id}`, `POST reviews/jobs/{id}/cancel`, `GET games/{id}/review`, `POST games/{id}/review/explain`, `GET stats`, `GET samples/pgn` |
 | Events | `WS ws?token=…` |
 | Internal (admin token) | `POST internal/credentials`, `POST internal/shutdown` |
 

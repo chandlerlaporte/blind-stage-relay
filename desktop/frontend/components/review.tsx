@@ -6,21 +6,25 @@ import { cx } from "./ui";
 
 export const CATEGORY: Record<MoveCategory | "missed_tactic", { label: string; symbol: string; cls: string; color: string }> = {
   brilliant: { label: "Brilliant", symbol: "!!", cls: "border-gold/40 bg-gold/15 text-gold", color: "#e0b341" },
-  strong: { label: "Strong", symbol: "!", cls: "border-good/35 bg-good/12 text-good", color: "#53c556" },
+  strong: { label: "Great", symbol: "!", cls: "border-good/35 bg-good/12 text-good", color: "#53c556" },
   best: { label: "Best", symbol: "★", cls: "border-good/35 bg-good/12 text-good", color: "#53c556" },
+  excellent: { label: "Excellent", symbol: "✓✓", cls: "border-good/25 bg-good/8 text-good", color: "#53c556" },
   good: { label: "Good", symbol: "✓", cls: "border-line-2 bg-white/5 text-ink-2", color: "#9aa0a6" },
-  book: { label: "Book", symbol: "📖", cls: "border-line-2 bg-white/5 text-ink-2", color: "#9aa0a6" },
+  book: { label: "Book", symbol: "B", cls: "border-line-2 bg-white/5 text-ink-2", color: "#9aa0a6" },
   inaccuracy: { label: "Inaccuracy", symbol: "?!", cls: "border-warn/40 bg-warn/12 text-warn", color: "#fbb315" },
   mistake: { label: "Mistake", symbol: "?", cls: "border-serious/40 bg-serious/12 text-serious", color: "#f18a59" },
   blunder: { label: "Blunder", symbol: "??", cls: "border-bad/45 bg-bad-fill/18 text-bad", color: "#dc3c3d" },
   missed_tactic: { label: "Missed tactic", symbol: "⚑", cls: "border-gold/40 bg-gold/12 text-gold", color: "#e0b341" },
 };
 
+/** Order of the grade table, best to worst. */
+export const GRADE_ROWS: (MoveCategory | "missed_tactic")[] = ["brilliant", "strong", "best", "excellent", "good", "book", "inaccuracy", "mistake", "missed_tactic", "blunder"];
+
 export function CategoryBadge({ category, compact }: { category: MoveCategory | "missed_tactic"; compact?: boolean }) {
   const c = CATEGORY[category];
   return (
     <span className={cx("inline-flex items-center gap-1 rounded border px-1 text-[10.5px] font-semibold leading-4", c.cls)} title={c.label}>
-      <span aria-hidden>{category === "book" ? "B" : c.symbol}</span>
+      <span aria-hidden>{c.symbol}</span>
       {compact ? <span className="sr-only">{c.label}</span> : <span className="font-medium">{c.label}</span>}
     </span>
   );
@@ -210,5 +214,87 @@ export function MoveList({ moves, selected, onSelect }: { moves: ReviewMove[]; s
         </li>
       ))}
     </ol>
+  );
+}
+
+/** The coach's comment for one move: grade, headline and the engine-grounded explanation. */
+export function CoachCard({ move, onJump }: { move: ReviewMove; onJump?: (ply: number) => void }) {
+  const c = move.comment;
+  const label = `${move.move_number}${move.color === "white" ? "." : "..."} ${move.san}`;
+  return (
+    <div className="rounded-lg border border-line bg-panel-2/70 px-3 py-2" data-testid="coach-card" aria-live="polite">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <CategoryBadge category={move.category} />
+        {move.missed_tactic && <CategoryBadge category="missed_tactic" />}
+        <span className="text-[12px] font-semibold">{label}</span>
+        <span className="tabular ml-auto text-[11px] text-ink-2" title="Evaluation before and after the move, from White's side">
+          {move.eval_before_text} → {move.eval_after_text}
+        </span>
+      </div>
+      {c ? (
+        <>
+          <p className="mt-1.5 text-[13px] font-semibold leading-snug" data-testid="coach-headline">
+            {c.headline}
+          </p>
+          <ul className="mt-1 space-y-1 text-[12.5px] leading-relaxed text-ink">
+            {c.details.map((d, i) => (
+              <li key={i}>{d}</li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p className="mt-1.5 text-[12px] text-ink-2">
+          {move.best_san && move.best_san !== move.san ? `Engine preferred ${move.best_san} (${move.best_eval_text}).` : "Engine's choice."} Review the game again for a full comment.
+        </p>
+      )}
+      {onJump && move.ply > 1 && (
+        <button type="button" className="mt-1 text-[11px] text-ink-3 underline hover:text-ink-2" onClick={() => onJump(move.ply - 1)}>
+          See the position before this move
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** Accuracy and grade counts for both players, as a table (identity carried by text, not colour). */
+export function GradeTable({ review, white, black }: { review: Review; white: string; black: string }) {
+  const s = review.summary;
+  const count = (side: "white" | "black", c: MoveCategory | "missed_tactic") => s[side].counts[c] ?? 0;
+  const rows = GRADE_ROWS.filter((c) => count("white", c) + count("black", c) > 0);
+  return (
+    <table className="w-full text-[12px]" data-testid="grade-table">
+      <caption className="sr-only">Accuracy and move grades for each player</caption>
+      <thead>
+        <tr className="text-ink-2">
+          <th className="py-1 text-left font-medium">
+            <span className="sr-only">Grade</span>
+          </th>
+          <th className="max-w-[120px] truncate py-1 text-right font-medium" title={white}>
+            {white}
+          </th>
+          <th className="max-w-[120px] truncate py-1 text-right font-medium" title={black}>
+            {black}
+          </th>
+        </tr>
+      </thead>
+      <tbody className="tabular">
+        <tr className="border-t border-line">
+          <th scope="row" className="py-1.5 text-left font-medium text-ink-2">
+            Accuracy
+          </th>
+          <td className="py-1.5 text-right text-[17px] font-semibold">{s.white.accuracy !== null ? s.white.accuracy.toFixed(1) : "-"}</td>
+          <td className="py-1.5 text-right text-[17px] font-semibold">{s.black.accuracy !== null ? s.black.accuracy.toFixed(1) : "-"}</td>
+        </tr>
+        {rows.map((c) => (
+          <tr key={c} className="border-t border-line">
+            <th scope="row" className="py-0.5 text-left font-normal">
+              <CategoryBadge category={c} />
+            </th>
+            <td className={cx("py-0.5 text-right", count("white", c) ? "text-ink" : "text-ink-3")}>{count("white", c)}</td>
+            <td className={cx("py-0.5 text-right", count("black", c) ? "text-ink" : "text-ink-3")}>{count("black", c)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }

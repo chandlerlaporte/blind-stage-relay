@@ -34,5 +34,9 @@
  "confidence_threshold": 0.75,
  "safety_extra_blocked_keywords": [],
  "player_names": [],
- "setup_complete": false
+ "setup_complete": false,
+ "chesscom_username": "",
+ "lichess_username": "",
+ "auto_import_minutes": 0,
+ "auto_review_new_games": true
 }

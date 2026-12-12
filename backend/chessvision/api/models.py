@@ -73,6 +73,12 @@ class PgnImportBody(Strict):
     source: Literal["pgn", "file", "paste", "sample"] = "pgn"
 
 
+class OnlineImportBody(Strict):
+    site: Literal["chesscom", "lichess"]
+    username: str = Field(min_length=2, max_length=30, pattern=r"^[A-Za-z0-9_-]{2,30}$")
+    max_games: int = Field(10, ge=1, le=50)
+
+
 class ReviewBody(Strict):
     force: bool = False
 

@@ -176,32 +176,103 @@ def explain_position_offline(analysis: dict) -> dict:
     }
 
 
+_PHASE_WORDS = ((4.0, "accurate"), (8.0, "mostly solid with a few imprecisions"), (1e9, "costly"))
+
+
+def _phase_word(avg_loss: float) -> str:
+    return next(w for limit, w in _PHASE_WORDS if avg_loss < limit)
+
+
+def _move_label(m: dict) -> str:
+    n = m.get("move_number") or (m["ply"] + 1) // 2
+    return f"{n}{'.' if m['color'] == 'white' else '...'} {m['san']}"
+
+
+def _first_detail(m: dict) -> str:
+    c = m.get("comment") or {}
+    details = c.get("details") or []
+    return details[0] if details else (c.get("headline") or f"Classified as {m['category']} by the engine review.")
+
+
 def explain_review_offline(review: dict) -> dict:
     moves = review["moves"]
-    good = sorted([m for m in moves if m.get("category") in ("brilliant", "strong")], key=lambda m: -m.get("stakes", 0))[:3]
-    bad = sorted([m for m in moves if m.get("category") in ("blunder", "mistake", "inaccuracy")], key=lambda m: -m["win_loss"])[:3]
-    missed = [m for m in moves if m.get("category") == "missed_tactic" or m.get("missed_tactic")][:3]
     s = review["summary"]
-    topics = []
-    motifs = [m.get("motif") for m in moves if m.get("motif")]
-    if any("fork" in (x or "") for x in motifs):
-        topics.append("Knight and queen forks")
-    if any(m.get("category") == "blunder" for m in moves):
-        topics.append("Blunder checks: look for checks, captures and threats before each move")
-    if review.get("phases", {}).get("endgame"):
-        topics.append("Basic endgame technique")
-    topics.append("Opening principles in your repertoire")
+    result = review.get("result") or "*"
+    result_text = {"1-0": "White won", "0-1": "Black won", "1/2-1/2": "The game was drawn"}.get(result, "The game has no recorded result")
+    wa, ba = s["white"].get("accuracy"), s["black"].get("accuracy")
+    overview = [f"{result_text}. White's accuracy was {wa}% and Black's was {ba}%." if wa is not None and ba is not None else f"{result_text}."]
+    bad_all = sorted([m for m in moves if m.get("category") in ("blunder", "mistake", "inaccuracy")], key=lambda m: -m["win_loss"])
+    if bad_all:
+        mm = bad_all[0]
+        overview.append(f"The costliest move was {_move_label(mm)} ({mm['category']}): {_first_detail(mm)}")
+    else:
+        overview.append("Neither side made an inaccuracy or worse according to the engine.")
+    for color in ("white", "black"):
+        c = s[color]["counts"]
+        plural = {"blunder": "blunders", "mistake": "mistakes", "inaccuracy": "inaccuracies"}
+        errs = [f"{c[k]} {k if c[k] == 1 else plural[k]}" for k in ("blunder", "mistake", "inaccuracy") if c.get(k)]
+        if errs:
+            overview.append(f"{color.capitalize()} made {', '.join(errs)}.")
+
+    good = sorted([m for m in moves if m.get("category") in ("brilliant", "strong")], key=lambda m: -m.get("stakes", 0))[:3]
+    if len(good) < 3:
+        extra = [m for m in moves if m.get("category") == "best" and len((m.get("comment") or {}).get("details") or []) > 2 and m not in good]
+        good += extra[: 3 - len(good)]
+    bad = bad_all[:4]
+    missed = [m for m in moves if m.get("missed_tactic")][:3]
+
+    phases = review.get("phases", {})
+    def phase_text(name: str) -> str:
+        ph = phases.get(name)
+        if not ph:
+            return "The game did not reach an endgame." if name == "endgame" else f"No {name} phase was recorded."
+        w, b = ph["white_avg_loss"], ph["black_avg_loss"]
+        worst = [m for m in bad_all if m.get("phase") == name][:1]
+        text = f"White's play was {_phase_word(w)} (average loss {w:.1f}% per move) and Black's was {_phase_word(b)} ({b:.1f}%)."
+        if worst:
+            text += f" The key error was {_move_label(worst[0])}: {_first_detail(worst[0])}"
+        return text
+
     op = review.get("opening")
+    if op:
+        opening = f"The game opened with the {op['name']} ({op['eco']})."
+        bu = review.get("book_until_ply") or 0
+        if bu:
+            opening += f" Both sides followed known theory for {bu} half-moves."
+        opening += " " + phase_text("opening")
+    else:
+        opening = "This opening is not in the database, so no opening name is given. " + phase_text("opening")
+
+    motifs = {m.get("motif") or "" for m in bad_all}
+    topics = []
+    if any("fork" in x for x in motifs):
+        topics.append("Forks: before each move, check which of your pieces a knight or queen could attack at once.")
+    if "hung_material" in motifs or any(m.get("motif") == "hung_material" for m in bad_all):
+        topics.append("Blunder check: make sure the piece you move is protected and that nothing else is left loose.")
+    if "allowed_mate" in motifs:
+        topics.append("King safety and common mating patterns.")
+    if missed or any(x.startswith("missed_") for x in motifs):
+        topics.append("Tactics: look at every check, capture and threat for both sides.")
+    if phases.get("endgame") and max(phases["endgame"]["white_avg_loss"], phases["endgame"]["black_avg_loss"]) >= 8:
+        topics.append("Endgame technique.")
+    if phases.get("opening") and max(phases["opening"]["white_avg_loss"], phases["opening"]["black_avg_loss"]) >= 8:
+        topics.append("Opening principles: develop pieces, control the centre, castle early.")
+    if not topics:
+        topics.append("Keep reviewing games: no recurring error pattern stood out in this one.")
+
     return {
-        "overview": f"White accuracy {s['white']['accuracy']}%, Black accuracy {s['black']['accuracy']}%. This summary was generated offline from the engine review.",
-        "strongest_moments": [{"ply": m["ply"], "san": m["san"], "explanation": f"Classified as {m['category']} by the engine review."} for m in good],
-        "key_mistakes": [{"ply": m["ply"], "san": m["san"], "better": m.get("best_san"), "explanation": f"{m['category'].capitalize()}: the winning chances dropped by {m['win_loss']:.0f}%."} for m in bad],
-        "missed_opportunities": [{"ply": m["ply"], "missed": m.get("best_san") or "", "explanation": "The engine found a forcing tactical continuation here."} for m in missed],
-        "opening_observations": f"Opening: {op['name']} ({op['eco']})." if op else "The opening is not in the database.",
-        "middlegame_observations": "See the classified moves for the turning points.",
-        "endgame_observations": "An endgame was reached." if review.get("phases", {}).get("endgame") else "The game did not reach an endgame.",
+        "overview": " ".join(overview),
+        "strongest_moments": [{"ply": m["ply"], "san": m["san"], "explanation": " ".join([(m.get("comment") or {}).get("headline", "")] + ((m.get("comment") or {}).get("details") or [])[:2]).strip()} for m in good],
+        "key_mistakes": [{"ply": m["ply"], "san": m["san"], "better": m.get("best_san"), "explanation": " ".join(((m.get("comment") or {}).get("details") or [_first_detail(m)])[:2])} for m in bad],
+        "missed_opportunities": [
+            {"ply": m["ply"], "missed": m.get("best_san") or "", "explanation": next((d for d in (m.get("comment") or {}).get("details", []) if d.startswith("This misses")), "The engine found a forcing tactical continuation here.")}
+            for m in missed
+        ],
+        "opening_observations": opening,
+        "middlegame_observations": phase_text("middlegame"),
+        "endgame_observations": phase_text("endgame"),
         "learning_topics": topics,
-        "uncertainty_notes": ["Offline template summary; enable Claude for a narrative review."],
+        "uncertainty_notes": ["Written from the engine review without Claude: every comment restates engine lines and board facts."],
     }
 
 

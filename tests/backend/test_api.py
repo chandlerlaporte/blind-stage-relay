@@ -169,7 +169,7 @@ def test_pgn_import_dedupe_review_and_stats(client):
     rev = client.get(f"/api/games/{gid}/review", headers=H).json()["review"]
     assert len(rev["moves"]) == 14 and rev["graph"][0]["ply"] == 0
     cats = {m["category"] for m in rev["moves"]}
-    assert cats <= {"brilliant", "strong", "best", "good", "book", "inaccuracy", "mistake", "blunder"}
+    assert cats <= {"brilliant", "strong", "best", "excellent", "good", "book", "inaccuracy", "mistake", "blunder"}
     assert rev["summary"]["white"]["accuracy"] < rev["summary"]["black"]["accuracy"]
     summary = client.post(f"/api/games/{gid}/review/explain", json={}, headers=H).json()
     assert summary["generator"] == "offline"

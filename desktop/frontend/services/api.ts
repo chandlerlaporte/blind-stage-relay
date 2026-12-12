@@ -1,6 +1,6 @@
 /** HTTP client for the local backend. The API token is per launch; no secrets are sent. */
 import type {
-  Analysis, CaptureResult, ExplanationResult, GameDetail, GameRow, Opening, Region, Review, ReviewExplanation,
+  Analysis, CaptureResult, ExplanationResult, GameDetail, GameRow, OnlineImportResult, OnlineSite, Opening, Region, Review, ReviewExplanation,
   ReviewJob, SafetyStatus, Settings, Stats, Status, ValidateResult, VisionProfile, WatchState,
 } from "./types";
 
@@ -103,5 +103,7 @@ export class Api {
   review = (id: number) => this.request<{ review_id: number; review: Review }>("GET", `/games/${id}/review`);
   explainReview = (id: number, force_offline = false) => this.request<ExplanationResult<ReviewExplanation>>("POST", `/games/${id}/review/explain`, { force_offline }, 240_000);
   stats = () => this.request<Stats>("GET", "/stats");
+  importOnline = (site: OnlineSite, username: string, max_games = 10) =>
+    this.request<OnlineImportResult>("POST", "/games/import/online", { site, username, max_games }, 60_000);
   samplePgns = () => this.request<{ samples: { name: string; pgn: string }[] }>("GET", "/samples/pgn");
 }

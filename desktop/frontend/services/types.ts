@@ -238,6 +238,10 @@ export interface Settings {
   confidence_threshold: number;
   safety_extra_blocked_keywords: string[];
   player_names: string[];
+  chesscom_username: string;
+  lichess_username: string;
+  auto_import_minutes: number;
+  auto_review_new_games: boolean;
   setup_complete: boolean;
 }
 
@@ -275,7 +279,13 @@ export interface GameRow {
   reviews: number;
 }
 
-export type MoveCategory = "brilliant" | "strong" | "best" | "good" | "book" | "inaccuracy" | "mistake" | "blunder";
+export type MoveCategory = "brilliant" | "strong" | "best" | "excellent" | "good" | "book" | "inaccuracy" | "mistake" | "blunder";
+
+export interface MoveComment {
+  headline: string;
+  details: string[];
+  kind: "positive" | "negative" | "book";
+}
 
 export interface ReviewMove {
   ply: number;
@@ -300,11 +310,17 @@ export interface ReviewMove {
   white_cp_after: number;
   white_win_after: number;
   phase: string;
+  /** Coach comment built from engine lines and board facts (reviews from v2 on). */
+  comment?: MoveComment;
+  reply_san?: string | null;
+  reply_uci?: string | null;
+  stakes?: number;
 }
 
-export interface ReviewSide { accuracy: number | null; acpl: number | null; avg_win_loss: number | null; counts: Record<string, number> }
+export interface ReviewSide { accuracy: number | null; mean_move_accuracy?: number | null; acpl: number | null; avg_win_loss: number | null; counts: Record<string, number> }
 
 export interface Review {
+  version?: number;
   game_id: number;
   config: { depth: number; time_ms: number; multipv: number };
   engine: string;
@@ -374,3 +390,15 @@ export interface OverlayPrefs {
 }
 
 export interface CredentialStatus { hasKey: boolean; source: "secure_storage" | "environment" | null; encryptionAvailable: boolean }
+
+export type OnlineSite = "chesscom" | "lichess";
+
+export interface OnlineImportResult {
+  site: OnlineSite;
+  username: string;
+  fetched: number;
+  imported: number;
+  duplicates: number;
+  newest_id: number | null;
+  games: { id: number; duplicate: boolean; white: string | null; black: string | null; result: string; date: string | null; plies: number }[];
+}

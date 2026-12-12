@@ -13,9 +13,9 @@
   "black_elo": null,
   "eco": "C50",
   "opening_name": "Italian Game: Blackburne-Kosti\u0107 Gambit",
-  "source": "pgn",
+  "source": "sample",
   "ply_count": 14,
-  "imported_at": "2026-12-12 00:31:39"
+  "imported_at": "2026-12-12 03:11:00"
  },
  "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
  "moves": [
@@ -135,18 +135,25 @@
  "review": {
   "book_until_ply": 6,
   "config": {
-   "depth": 8,
+   "depth": 14,
    "multipv": 2,
    "preset": "review",
-   "time_ms": 150
+   "time_ms": 600
   },
   "critical_moments": [
    {
-    "category": "blunder",
+    "category": "mistake",
     "color": "white",
     "ply": 9,
     "san": "Nxf7",
-    "swing": -34.1
+    "swing": -28.3
+   },
+   {
+    "category": "inaccuracy",
+    "color": "white",
+    "ply": 7,
+    "san": "Nxe5",
+    "swing": -15.2
    }
   ],
   "engine": "Stockfish 18",
@@ -155,68 +162,68 @@
   "graph": [
    {
     "ply": 0,
-    "white_cp": 46,
-    "white_win": 54.2
-   },
-   {
-    "ply": 1,
-    "white_cp": 40,
-    "white_win": 53.7
-   },
-   {
-    "ply": 2,
-    "white_cp": 48,
-    "white_win": 54.4
-   },
-   {
-    "ply": 3,
-    "white_cp": 47,
-    "white_win": 54.3
-   },
-   {
-    "ply": 4,
-    "white_cp": 39,
-    "white_win": 53.6
-   },
-   {
-    "ply": 5,
-    "white_cp": 20,
-    "white_win": 51.8
-   },
-   {
-    "ply": 6,
-    "white_cp": 131,
-    "white_win": 61.8
-   },
-   {
-    "ply": 7,
     "white_cp": 45,
     "white_win": 54.1
    },
    {
+    "ply": 1,
+    "white_cp": 37,
+    "white_win": 53.4
+   },
+   {
+    "ply": 2,
+    "white_cp": 41,
+    "white_win": 53.8
+   },
+   {
+    "ply": 3,
+    "white_cp": 41,
+    "white_win": 53.8
+   },
+   {
+    "ply": 4,
+    "white_cp": 40,
+    "white_win": 53.7
+   },
+   {
+    "ply": 5,
+    "white_cp": 16,
+    "white_win": 51.5
+   },
+   {
+    "ply": 6,
+    "white_cp": 129,
+    "white_win": 61.7
+   },
+   {
+    "ply": 7,
+    "white_cp": -38,
+    "white_win": 46.5
+   },
+   {
     "ply": 8,
-    "white_cp": 55,
-    "white_win": 55.0
+    "white_cp": -68,
+    "white_win": 43.8
    },
    {
     "ply": 9,
-    "white_cp": -362,
-    "white_win": 20.9
+    "white_cp": -460,
+    "white_win": 15.5
    },
    {
     "ply": 10,
-    "white_cp": -310,
-    "white_win": 24.2
+    "white_cp": -506,
+    "white_win": 13.4
    },
    {
     "ply": 11,
-    "white_cp": -520,
-    "white_win": 12.8
+    "white_cp": -563,
+    "white_win": 11.2
    },
    {
     "ply": 12,
-    "white_cp": -485,
-    "white_win": 14.4
+    "white_cp": -584,
+    "white_win": 10.4
    },
    {
     "ply": 13,
@@ -231,25 +238,32 @@
   ],
   "moves": [
    {
-    "accuracy": 97.6,
-    "best_eval_text": "+0.46",
+    "accuracy": 100.0,
+    "best_eval_text": "+0.45",
     "best_line_san": [
      "e4",
-     "e5",
+     "c6",
+     "Nc3",
+     "d5",
      "Nf3",
-     "Nc6",
-     "Bb5",
-     "Nd4",
-     "Nxd4",
-     "exd4"
+     "dxe4",
+     "Nxe4",
+     "Nf6"
     ],
     "best_san": "e4",
     "best_uci": "e2e4",
     "category": "book",
     "color": "white",
-    "cpl": 6,
-    "eval_after_text": "+0.40",
-    "eval_before_text": "+0.46",
+    "comment": {
+     "details": [
+      "This is known opening theory: King's Pawn Game (B00)."
+     ],
+     "headline": "e4 is a book move.",
+     "kind": "book"
+    },
+    "cpl": 8,
+    "eval_after_text": "+0.37",
+    "eval_before_text": "+0.45",
     "fen_after": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
     "fen_before": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
     "missed_tactic": false,
@@ -257,29 +271,42 @@
     "move_number": 1,
     "phase": "opening",
     "ply": 1,
+    "reply_san": "c6",
+    "reply_uci": "c7c6",
     "san": "e4",
-    "stakes": 0.0,
+    "stakes": 1.3,
     "uci": "e2e4",
-    "white_cp_after": 40,
-    "white_win_after": 53.7,
-    "win_loss": 0.5
+    "white_cp_after": 37,
+    "white_win_after": 53.4,
+    "win_loss": 0.0
    },
    {
-    "accuracy": 96.8,
-    "best_eval_text": "-0.40",
+    "accuracy": 99.6,
+    "best_eval_text": "-0.37",
     "best_line_san": [
-     "e6",
+     "c6",
      "d4",
      "d5",
-     "e5"
+     "e5",
+     "Bf5",
+     "h4",
+     "h5",
+     "Bd3"
     ],
-    "best_san": "e6",
-    "best_uci": "e7e6",
+    "best_san": "c6",
+    "best_uci": "c7c6",
     "category": "book",
     "color": "black",
-    "cpl": 8,
-    "eval_after_text": "+0.48",
-    "eval_before_text": "+0.40",
+    "comment": {
+     "details": [
+      "This is known opening theory: King's Pawn Game (C20)."
+     ],
+     "headline": "e5 is a book move.",
+     "kind": "book"
+    },
+    "cpl": 4,
+    "eval_after_text": "+0.41",
+    "eval_before_text": "+0.37",
     "fen_after": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
     "fen_before": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
     "missed_tactic": false,
@@ -287,16 +314,18 @@
     "move_number": 1,
     "phase": "opening",
     "ply": 2,
+    "reply_san": "Nf3",
+    "reply_uci": "g1f3",
     "san": "e5",
-    "stakes": 0.7,
+    "stakes": 0.1,
     "uci": "e7e5",
-    "white_cp_after": 48,
-    "white_win_after": 54.4,
-    "win_loss": 0.7
+    "white_cp_after": 41,
+    "white_win_after": 53.8,
+    "win_loss": 0.1
    },
    {
-    "accuracy": 99.6,
-    "best_eval_text": "+0.48",
+    "accuracy": 100.0,
+    "best_eval_text": "+0.41",
     "best_line_san": [
      "Nf3",
      "Nc6",
@@ -305,15 +334,22 @@
      "Ba4",
      "Nf6",
      "O-O",
-     "Be7"
+     "Nxe4"
     ],
     "best_san": "Nf3",
     "best_uci": "g1f3",
     "category": "book",
     "color": "white",
-    "cpl": 1,
-    "eval_after_text": "+0.47",
-    "eval_before_text": "+0.48",
+    "comment": {
+     "details": [
+      "This is known opening theory: King's Knight Opening (C40)."
+     ],
+     "headline": "Nf3 is a book move.",
+     "kind": "book"
+    },
+    "cpl": 0,
+    "eval_after_text": "+0.41",
+    "eval_before_text": "+0.41",
     "fen_after": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
     "fen_before": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
     "missed_tactic": false,
@@ -321,33 +357,42 @@
     "move_number": 2,
     "phase": "opening",
     "ply": 3,
+    "reply_san": "Nc6",
+    "reply_uci": "b8c6",
     "san": "Nf3",
-    "stakes": 1.8,
+    "stakes": 2.5,
     "uci": "g1f3",
-    "white_cp_after": 47,
-    "white_win_after": 54.3,
-    "win_loss": 0.1
+    "white_cp_after": 41,
+    "white_win_after": 53.8,
+    "win_loss": 0.0
    },
    {
     "accuracy": 100.0,
-    "best_eval_text": "-0.47",
+    "best_eval_text": "-0.41",
     "best_line_san": [
      "Nc6",
      "Bb5",
-     "a6",
-     "Ba4",
      "Nf6",
      "O-O",
-     "Be7",
-     "Re1"
+     "Nxe4",
+     "Re1",
+     "Nd6",
+     "Nxe5"
     ],
     "best_san": "Nc6",
     "best_uci": "b8c6",
     "category": "book",
     "color": "black",
+    "comment": {
+     "details": [
+      "This is known opening theory: King's Knight Opening: Normal Variation (C44)."
+     ],
+     "headline": "Nc6 is a book move.",
+     "kind": "book"
+    },
     "cpl": 0,
-    "eval_after_text": "+0.39",
-    "eval_before_text": "+0.47",
+    "eval_after_text": "+0.40",
+    "eval_before_text": "+0.41",
     "fen_after": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
     "fen_before": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
     "missed_tactic": false,
@@ -355,33 +400,42 @@
     "move_number": 2,
     "phase": "opening",
     "ply": 4,
+    "reply_san": "Bb5",
+    "reply_uci": "f1b5",
     "san": "Nc6",
-    "stakes": 0.2,
+    "stakes": 0.4,
     "uci": "b8c6",
-    "white_cp_after": 39,
-    "white_win_after": 53.6,
+    "white_cp_after": 40,
+    "white_win_after": 53.7,
     "win_loss": 0.0
    },
    {
-    "accuracy": 92.5,
-    "best_eval_text": "+0.39",
+    "accuracy": 96.5,
+    "best_eval_text": "+0.40",
     "best_line_san": [
      "Bb5",
-     "a6",
-     "Ba4",
      "Nf6",
      "O-O",
-     "Be7",
+     "Nxe4",
      "Re1",
-     "b5"
+     "Nd6",
+     "Nxe5",
+     "Be7"
     ],
     "best_san": "Bb5",
     "best_uci": "f1b5",
     "category": "book",
     "color": "white",
-    "cpl": 19,
-    "eval_after_text": "+0.20",
-    "eval_before_text": "+0.39",
+    "comment": {
+     "details": [
+      "This is known opening theory: Italian Game (C50)."
+     ],
+     "headline": "Bc4 is a book move.",
+     "kind": "book"
+    },
+    "cpl": 24,
+    "eval_after_text": "+0.16",
+    "eval_before_text": "+0.40",
     "fen_after": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
     "fen_before": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
     "missed_tactic": false,
@@ -389,32 +443,42 @@
     "move_number": 3,
     "phase": "opening",
     "ply": 5,
+    "reply_san": "Bc5",
+    "reply_uci": "f8c5",
     "san": "Bc4",
-    "stakes": 0.1,
+    "stakes": 0.8,
     "uci": "f1c4",
-    "white_cp_after": 20,
-    "white_win_after": 51.8,
-    "win_loss": 1.7
+    "white_cp_after": 16,
+    "white_win_after": 51.5,
+    "win_loss": 0.8
    },
    {
-    "accuracy": 63.6,
-    "best_eval_text": "-0.20",
+    "accuracy": 63.1,
+    "best_eval_text": "-0.16",
     "best_line_san": [
+     "Bc5",
+     "a4",
      "Nf6",
-     "Ng5",
+     "d3",
+     "O-O",
+     "O-O",
      "d5",
-     "exd5",
-     "Nd4",
-     "c3",
-     "b5"
+     "exd5"
     ],
-    "best_san": "Nf6",
-    "best_uci": "g8f6",
+    "best_san": "Bc5",
+    "best_uci": "f8c5",
     "category": "book",
     "color": "black",
-    "cpl": 111,
-    "eval_after_text": "+1.31",
-    "eval_before_text": "+0.20",
+    "comment": {
+     "details": [
+      "This is known opening theory: Italian Game: Blackburne-Kosti\u0107 Gambit (C50)."
+     ],
+     "headline": "Nd4 is a book move.",
+     "kind": "book"
+    },
+    "cpl": 113,
+    "eval_after_text": "+1.29",
+    "eval_before_text": "+0.16",
     "fen_after": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
     "fen_before": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
     "missed_tactic": false,
@@ -422,61 +486,86 @@
     "move_number": 3,
     "phase": "opening",
     "ply": 6,
+    "reply_san": "Nxd4",
+    "reply_uci": "f3d4",
     "san": "Nd4",
-    "stakes": 0.6,
+    "stakes": 0.2,
     "uci": "c6d4",
-    "white_cp_after": 131,
-    "white_win_after": 61.8,
-    "win_loss": 10.0
+    "white_cp_after": 129,
+    "white_win_after": 61.7,
+    "win_loss": 10.2
    },
    {
-    "accuracy": 70.6,
-    "best_eval_text": "+1.31",
+    "accuracy": 50.2,
+    "best_eval_text": "+1.29",
     "best_line_san": [
      "Nxd4",
      "exd4",
      "O-O",
-     "Ne7",
-     "d3"
+     "c6",
+     "Re1",
+     "Qh4",
+     "g3",
+     "Qf6"
     ],
     "best_san": "Nxd4",
     "best_uci": "f3d4",
-    "category": "good",
+    "category": "inaccuracy",
     "color": "white",
-    "cpl": 86,
-    "eval_after_text": "+0.45",
-    "eval_before_text": "+1.31",
+    "comment": {
+     "details": [
+      "There's no immediate tactic, but the engine's reply Qg5 leaves a slight edge for Black (it was a clear advantage for White).",
+      "Better was Nxd4 (+1.29), keeping a clear advantage for White.",
+      "Evaluation: +1.29 \u2192 -0.38 (White's view)."
+     ],
+     "headline": "Nxe5 is an inaccuracy.",
+     "kind": "negative"
+    },
+    "cpl": 167,
+    "eval_after_text": "-0.38",
+    "eval_before_text": "+1.29",
     "fen_after": "r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
     "fen_before": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
     "missed_tactic": false,
-    "motif": null,
+    "motif": "positional",
     "move_number": 4,
     "phase": "opening",
     "ply": 7,
+    "reply_san": "Qg5",
+    "reply_uci": "d8g5",
     "san": "Nxe5",
-    "stakes": 1.5,
+    "stakes": 1.4,
     "uci": "f3e5",
-    "white_cp_after": 45,
-    "white_win_after": 54.1,
-    "win_loss": 7.7
+    "white_cp_after": -38,
+    "white_win_after": 46.5,
+    "win_loss": 15.1
    },
    {
-    "accuracy": 96.0,
-    "best_eval_text": "-0.45",
+    "accuracy": 100.0,
+    "best_eval_text": "+0.38",
     "best_line_san": [
      "Qg5",
      "Bxf7+",
-     "Ke7",
-     "Bxg8",
-     "Qxg2"
+     "Kd8",
+     "Bxg8"
     ],
     "best_san": "Qg5",
     "best_uci": "d8g5",
     "category": "best",
     "color": "black",
-    "cpl": 10,
-    "eval_after_text": "+0.55",
-    "eval_before_text": "+0.45",
+    "comment": {
+     "details": [
+      "It's the engine's top choice.",
+      "After 4... Qg5 5. O-O Qxe5 6. c3 Ne6 7. d4 Qxe4, Black wins a knight.",
+      "It punishes the previous move.",
+      "The engine now sees a slight edge for Black."
+     ],
+     "headline": "Qg5 is the best move.",
+     "kind": "positive"
+    },
+    "cpl": 0,
+    "eval_after_text": "-0.68",
+    "eval_before_text": "-0.38",
     "fen_after": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5",
     "fen_before": "r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
     "missed_tactic": false,
@@ -484,31 +573,44 @@
     "move_number": 4,
     "phase": "opening",
     "ply": 8,
+    "reply_san": "O-O",
+    "reply_uci": "e1g1",
     "san": "Qg5",
-    "stakes": 4.4,
+    "stakes": 12.7,
     "uci": "d8g5",
-    "white_cp_after": 55,
-    "white_win_after": 55.0,
-    "win_loss": 0.9
+    "white_cp_after": -68,
+    "white_win_after": 43.8,
+    "win_loss": 0.0
    },
    {
-    "accuracy": 20.1,
-    "best_eval_text": "+0.55",
+    "accuracy": 27.0,
+    "best_eval_text": "-0.68",
     "best_line_san": [
-     "Bxf7+",
-     "Ke7",
      "O-O",
      "Qxe5",
-     "Bxg8",
-     "Rxg8"
+     "c3",
+     "Ne6",
+     "d4",
+     "Qxe4",
+     "Re1",
+     "Qh4"
     ],
-    "best_san": "Bxf7+",
-    "best_uci": "c4f7",
-    "category": "blunder",
+    "best_san": "O-O",
+    "best_uci": "e1g1",
+    "category": "mistake",
     "color": "white",
-    "cpl": 417,
-    "eval_after_text": "-3.62",
-    "eval_before_text": "+0.55",
+    "comment": {
+     "details": [
+      "Black replies Qxg2, and after 5... Qxg2 6. d3 Qxh1+ 7. Kd2 Qxd1+ 8. Kxd1 Black wins a rook.",
+      "Better was O-O (-0.68), keeping a slight edge for Black.",
+      "Evaluation: -0.68 \u2192 -4.60 (White's view)."
+     ],
+     "headline": "Nxf7 is a mistake.",
+     "kind": "negative"
+    },
+    "cpl": 392,
+    "eval_after_text": "-4.60",
+    "eval_before_text": "-0.68",
     "fen_after": "r1b1kbnr/pppp1Npp/8/6q1/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
     "fen_before": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5",
     "missed_tactic": false,
@@ -516,33 +618,46 @@
     "move_number": 5,
     "phase": "opening",
     "ply": 9,
+    "reply_san": "Qxg2",
+    "reply_uci": "g5g2",
     "san": "Nxf7",
-    "stakes": 10.4,
+    "stakes": 0.7,
     "uci": "e5f7",
-    "white_cp_after": -362,
-    "white_win_after": 20.9,
-    "win_loss": 34.2
+    "white_cp_after": -460,
+    "white_win_after": 15.5,
+    "win_loss": 28.2
    },
    {
-    "accuracy": 86.0,
-    "best_eval_text": "+3.62",
+    "accuracy": 100.0,
+    "best_eval_text": "+4.60",
     "best_line_san": [
      "Qxg2",
      "d3",
      "Qxh1+",
      "Kd2",
-     "Qxh2",
-     "Nxh8",
-     "Qxf2+",
-     "Kc3"
+     "Qxd1+",
+     "Kxd1",
+     "d5",
+     "Bxd5"
     ],
     "best_san": "Qxg2",
     "best_uci": "g5g2",
     "category": "strong",
     "color": "black",
-    "cpl": 52,
-    "eval_after_text": "-3.10",
-    "eval_before_text": "-3.62",
+    "comment": {
+     "details": [
+      "It's the only move that keeps the position together.",
+      "The next best option, Qh4, scores 55% lower in winning chances.",
+      "After 5... Qxg2 6. d3 Qxh1+ 7. Kd2 Qxd1+ 8. Kxd1, Black wins a rook.",
+      "It punishes the previous move.",
+      "The engine now sees a winning position for Black."
+     ],
+     "headline": "Qxg2 is a great move.",
+     "kind": "positive"
+    },
+    "cpl": 0,
+    "eval_after_text": "-5.06",
+    "eval_before_text": "-4.60",
     "fen_after": "r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQK2R w KQkq - 0 6",
     "fen_before": "r1b1kbnr/pppp1Npp/8/6q1/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
     "missed_tactic": false,
@@ -550,16 +665,18 @@
     "move_number": 5,
     "phase": "opening",
     "ply": 10,
+    "reply_san": "d3",
+    "reply_uci": "d2d3",
     "san": "Qxg2",
-    "stakes": 48.3,
+    "stakes": 55.0,
     "uci": "g5g2",
-    "white_cp_after": -310,
-    "white_win_after": 24.2,
-    "win_loss": 3.3
+    "white_cp_after": -506,
+    "white_win_after": 13.4,
+    "win_loss": 0.0
    },
    {
-    "accuracy": 59.7,
-    "best_eval_text": "-3.10",
+    "accuracy": 96.0,
+    "best_eval_text": "-5.06",
     "best_line_san": [
      "d3",
      "Qxh1+",
@@ -568,49 +685,68 @@
      "Kxd1",
      "d5",
      "Bxd5",
-     "Nf6"
+     "c6"
     ],
     "best_san": "d3",
     "best_uci": "d2d3",
-    "category": "inaccuracy",
+    "category": "excellent",
     "color": "white",
-    "cpl": 210,
-    "eval_after_text": "-5.20",
-    "eval_before_text": "-3.10",
+    "comment": {
+     "details": [
+      "It's nearly as strong as the engine's choice, d3.",
+      "The engine now sees a winning position for Black."
+     ],
+     "headline": "Rf1 is an excellent move.",
+     "kind": "positive"
+    },
+    "cpl": 57,
+    "eval_after_text": "-5.63",
+    "eval_before_text": "-5.06",
     "fen_after": "r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQKR2 b Qkq - 1 6",
     "fen_before": "r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQK2R w KQkq - 0 6",
     "missed_tactic": false,
-    "motif": "hung_material",
+    "motif": null,
     "move_number": 6,
     "phase": "opening",
     "ply": 11,
+    "reply_san": "Qxe4+",
+    "reply_uci": "g2e4",
     "san": "Rf1",
-    "stakes": 2.3,
+    "stakes": 0.9,
     "uci": "h1f1",
-    "white_cp_after": -520,
-    "white_win_after": 12.8,
-    "win_loss": 11.4
+    "white_cp_after": -563,
+    "white_win_after": 11.2,
+    "win_loss": 0.9
    },
    {
-    "accuracy": 93.4,
-    "best_eval_text": "+5.20",
+    "accuracy": 100.0,
+    "best_eval_text": "+5.63",
     "best_line_san": [
      "Qxe4+",
      "Qe2",
-     "Qxe2+",
-     "Bxe2",
-     "Kxf7",
-     "c3",
      "Nxe2",
+     "d3",
+     "Qf5",
+     "Nxh8",
+     "d5",
      "Kxe2"
     ],
     "best_san": "Qxe4+",
     "best_uci": "g2e4",
     "category": "best",
     "color": "black",
-    "cpl": 35,
-    "eval_after_text": "-4.85",
-    "eval_before_text": "-5.20",
+    "comment": {
+     "details": [
+      "It's the engine's top choice.",
+      "After 6... Qxe4+ 7. Qe2 Nxe2 8. d3 Qf5 9. Nxh8, Black wins the queen and a pawn for a rook.",
+      "The engine now sees a winning position for Black."
+     ],
+     "headline": "Qxe4+ is the best move.",
+     "kind": "positive"
+    },
+    "cpl": 0,
+    "eval_after_text": "-5.84",
+    "eval_before_text": "-5.63",
     "fen_after": "r1b1kbnr/pppp1Npp/8/8/2Bnq3/8/PPPP1P1P/RNBQKR2 w Qkq - 0 7",
     "fen_before": "r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQKR2 b Qkq - 1 6",
     "missed_tactic": false,
@@ -618,33 +754,44 @@
     "move_number": 6,
     "phase": "opening",
     "ply": 12,
+    "reply_san": "Qe2",
+    "reply_uci": "d1e2",
     "san": "Qxe4+",
-    "stakes": 8.5,
+    "stakes": 4.9,
     "uci": "g2e4",
-    "white_cp_after": -485,
-    "white_win_after": 14.4,
-    "win_loss": 1.5
+    "white_cp_after": -584,
+    "white_win_after": 10.4,
+    "win_loss": 0.0
    },
    {
-    "accuracy": 52.0,
-    "best_eval_text": "-4.85",
+    "accuracy": 62.4,
+    "best_eval_text": "-5.84",
     "best_line_san": [
      "Qe2",
-     "Qxe2+",
-     "Bxe2",
-     "Kxf7",
-     "Bc4+",
-     "Ke8",
-     "c3",
-     "Nc6"
+     "Nxe2",
+     "d3",
+     "Qf5",
+     "Nxh8",
+     "d5",
+     "Kxe2",
+     "Bd7"
     ],
     "best_san": "Qe2",
     "best_uci": "d1e2",
-    "category": "inaccuracy",
+    "category": "blunder",
     "color": "white",
-    "cpl": 515,
+    "comment": {
+     "details": [
+      "It allows a forced mate in 1: 7... Nf3#.",
+      "Better was Qe2 (-5.84), keeping a winning position for Black.",
+      "Evaluation: -5.84 \u2192 -#1 (White's view)."
+     ],
+     "headline": "Be2 is a blunder.",
+     "kind": "negative"
+    },
+    "cpl": 416,
     "eval_after_text": "-#1",
-    "eval_before_text": "-4.85",
+    "eval_before_text": "-5.84",
     "fen_after": "r1b1kbnr/pppp1Npp/8/8/3nq3/8/PPPPBP1P/RNBQKR2 b Qkq - 1 7",
     "fen_before": "r1b1kbnr/pppp1Npp/8/8/2Bnq3/8/PPPP1P1P/RNBQKR2 w Qkq - 0 7",
     "missed_tactic": false,
@@ -652,12 +799,14 @@
     "move_number": 7,
     "phase": "opening",
     "ply": 13,
+    "reply_san": "Nf3#",
+    "reply_uci": "d4f3",
     "san": "Be2",
-    "stakes": 14.4,
+    "stakes": 10.4,
     "uci": "c4e2",
     "white_cp_after": -1000,
     "white_win_after": 0.0,
-    "win_loss": 14.4
+    "win_loss": 10.4
    },
    {
     "accuracy": 100.0,
@@ -667,8 +816,15 @@
     ],
     "best_san": "Nf3#",
     "best_uci": "d4f3",
-    "category": "strong",
+    "category": "best",
     "color": "black",
+    "comment": {
+     "details": [
+      "Black wins the game."
+     ],
+     "headline": "Nf3# is checkmate.",
+     "kind": "positive"
+    },
     "cpl": 0,
     "eval_after_text": "0-1 (checkmate)",
     "eval_before_text": "-#1",
@@ -679,8 +835,10 @@
     "move_number": 7,
     "phase": "opening",
     "ply": 14,
+    "reply_san": null,
+    "reply_uci": null,
     "san": "Nf3#",
-    "stakes": 14.0,
+    "stakes": 11.3,
     "uci": "d4f3",
     "white_cp_after": -1000,
     "white_win_after": 0.0,
@@ -696,50 +854,55 @@
   },
   "phases": {
    "opening": {
-    "black_avg_loss": 2.3,
+    "black_avg_loss": 1.5,
     "plies": [
      1,
      14
     ],
-    "white_avg_loss": 10.0
+    "white_avg_loss": 7.9
    }
   },
   "result": "0-1",
   "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
   "summary": {
    "black": {
-    "accuracy": 90.8,
-    "acpl": 30.9,
-    "avg_win_loss": 2.36,
+    "accuracy": 86.1,
+    "acpl": 16.7,
+    "avg_win_loss": 1.47,
     "counts": {
-     "best": 2,
+     "best": 3,
      "blunder": 0,
      "book": 3,
      "brilliant": 0,
+     "excellent": 0,
      "good": 0,
      "inaccuracy": 0,
      "missed_tactic": 0,
      "mistake": 0,
-     "strong": 2
-    }
+     "strong": 1
+    },
+    "mean_move_accuracy": 94.7
    },
    "white": {
-    "accuracy": 70.3,
-    "acpl": 179.1,
-    "avg_win_loss": 10.0,
+    "accuracy": 54.0,
+    "acpl": 152.0,
+    "avg_win_loss": 7.93,
     "counts": {
      "best": 0,
      "blunder": 1,
      "book": 3,
      "brilliant": 0,
-     "good": 1,
-     "inaccuracy": 2,
+     "excellent": 1,
+     "good": 0,
+     "inaccuracy": 1,
      "missed_tactic": 0,
-     "mistake": 0,
+     "mistake": 1,
      "strong": 0
-    }
+    },
+    "mean_move_accuracy": 76.0
    }
-  }
+  },
+  "version": 2
  },
  "review_id": 1
 }

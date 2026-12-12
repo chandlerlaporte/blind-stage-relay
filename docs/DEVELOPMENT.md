@@ -46,5 +46,6 @@ The prompt passes only engine facts and asks for explanation, not new analysis. 
 | 4–5 | FastAPI API and WebSocket, Claude analyst + offline explainer, Electron shell, React overlay | `tests/backend/test_api.py`, `test_claude_analyst.py` (fake client: request shape, retries, failures), `desktop/tests/*` |
 | 6–8 | PGN import and review, classification, stats, openings, safety gate, guardian, live watcher | `test_pgn_openings.py`, `test_classification_stats.py`, `tests/safety/*` incl. end-to-end watcher |
 | 9 | Setup wizard, settings, packaging, docs | `desktop/tests-e2e/run.mjs` (Electron + backend + Stockfish under xvfb), `scripts/smoke_backend.py`, installer build |
+| 10 | Coach-style game review (per-move comments, Great/Excellent grades, Lichess-style accuracy), finished-game import from Chess.com/Lichess public APIs, auto-review | `test_review_coach.py` (mocked HTTP: no credentials sent, unfinished and variant games dropped), `desktop/tests/review-coach.test.tsx` |
 
 Numbers from the last full run are in the project summary. Parts that need Windows have not run in the Linux development container and are covered by `.github/workflows/windows.yml`: the Win32 window probe and guardian, DPAPI key storage, the NSIS installer running, and the bundled-runtime smoke test.

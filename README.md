@@ -6,12 +6,13 @@ A Windows desktop study tool for chess. It reads a chessboard from a region of y
 - breaks the position down: material, king safety, piece activity, pawn structure, center and space;
 - names the opening from the Lichess opening database;
 - explains the engine's ideas in plain language with **Claude**, grounded in the engine output;
-- reviews finished games: move grades, eval graph, turning points and a coach's summary;
+- reviews finished games for free, offline: Great/Best/Excellent/Good/Book/Inaccuracy/Mistake/Blunder grades, accuracy per player, eval graph, and a coach comment on every move that explains what the engine's reply wins and what was better;
+- pulls your latest finished games from Chess.com or Lichess by username (public APIs, no login) and reviews them in one click;
 - tracks your statistics over time.
 
 Everything runs in a compact, always-on-top overlay (430×680) with a separate settings window.
 
-> **Fair play.** ChessVision AI never gives move suggestions during a live online game, rated or casual. If it cannot tell whether a game is live, it assumes it is (fail-closed). It never moves pieces, clicks the board, injects scripts into websites, reads site data, or stores site passwords or cookies. See [docs/SAFETY.md](docs/SAFETY.md).
+> **Fair play.** ChessVision AI never gives move suggestions during a live online game, rated or casual. If it cannot tell whether a game is live, it assumes it is (fail-closed). It never moves pieces, clicks the board, injects scripts into websites, scrapes pages, or stores site passwords or cookies; the only site data it reads is your finished games from the public Chess.com/Lichess APIs, when you ask. See [docs/SAFETY.md](docs/SAFETY.md).
 
 ## Install (Windows 10/11, x64)
 
@@ -19,7 +20,7 @@ Everything runs in a compact, always-on-top overlay (430×680) with a separate s
 2. Start **ChessVision AI** and follow the setup wizard: the fair-play policy, engine check, optional Claude key, analysis preset, appearance, a recognition test and a sample analysis.
 3. Optional: get an API key at https://console.anthropic.com/ and enter it in the wizard or in Settings → Claude. The key is encrypted with your Windows account and never reaches the window's code. Without a key the app runs in demo mode: engine analysis works fully, and explanations are offline summaries built from the engine output.
 
-Show or hide the overlay with **Ctrl+Shift+Space** (configurable). Switch tabs with **Alt+1…5**. In game review, step through moves with **← → Home End**.
+Show or hide the overlay with **Ctrl+Shift+Space** (configurable). Switch tabs with **Alt+1…5**. In game review, step through moves with **← → Home End** and jump between key moments with **↓ ↑**.
 
 ## Using it
 

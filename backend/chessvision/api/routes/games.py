@@ -9,23 +9,20 @@ from ...analysis.review import ReviewRefused
 from ...analysis.stats import compute_stats
 from ...chesscore.pgn_io import PgnError, parse_pgn
 from ..deps import State
-from ..models import ExplainReviewBody, PgnImportBody, ReviewBody
+from ...online import OnlineImportError, fetch_finished_games
+from ..models import ExplainReviewBody, OnlineImportBody, PgnImportBody, ReviewBody
 from ..state import AppState
 
 router = APIRouter()
 
 
-@router.post("/games/import")
-def import_pgn(body: PgnImportBody, st: AppState = State) -> dict:
-    try:
-        games = parse_pgn(body.pgn)
-    except PgnError as exc:
-        raise HTTPException(422, {"error": "invalid_pgn", "message": str(exc)})
+def _import_pgn_text(st: AppState, pgn: str, source: str) -> list[dict]:
+    games = parse_pgn(pgn)
     out = []
     for g in games:
         dup = st.repos.games.find_by_hash(g["pgn_hash"])
         gid = dup if dup is not None else st.repos.games.insert(
-            pgn_hash=g["pgn_hash"], pgn=g["pgn"], headers=g["headers"], moves=g["moves"], source=body.source
+            pgn_hash=g["pgn_hash"], pgn=g["pgn"], headers=g["headers"], moves=g["moves"], source=source
         )
         if dup is None and g["start_fen"] == chess.STARTING_FEN and g["moves"]:
             final = chess.Board(g["moves"][-1]["fen_after"])
@@ -39,11 +36,45 @@ def import_pgn(body: PgnImportBody, st: AppState = State) -> dict:
                 "white": g["headers"].get("White"),
                 "black": g["headers"].get("Black"),
                 "result": g["result"],
+                "date": g["headers"].get("Date"),
                 "plies": len(g["moves"]),
                 "warnings": g["errors"],
             }
         )
+    return out
+
+
+@router.post("/games/import")
+def import_pgn(body: PgnImportBody, st: AppState = State) -> dict:
+    try:
+        out = _import_pgn_text(st, body.pgn, body.source)
+    except PgnError as exc:
+        raise HTTPException(422, {"error": "invalid_pgn", "message": str(exc)})
     return {"games": out, "imported": sum(1 for g in out if not g["duplicate"]), "duplicates": sum(1 for g in out if g["duplicate"])}
+
+
+@router.post("/games/import/online")
+async def import_online(body: OnlineImportBody, st: AppState = State) -> dict:
+    """Fetch a player's latest finished games from Chess.com or Lichess (public APIs, no login)."""
+    try:
+        pgns = await fetch_finished_games(body.site, body.username, body.max_games, transport=st.online_transport)
+    except OnlineImportError as exc:
+        raise HTTPException(exc.status, {"error": exc.code, "message": exc.message})
+    out: list[dict] = []
+    for pgn in pgns:  # newest first
+        try:
+            out.extend(_import_pgn_text(st, pgn, body.site))
+        except PgnError:
+            continue
+    return {
+        "site": body.site,
+        "username": body.username,
+        "fetched": len(pgns),
+        "games": out,
+        "imported": sum(1 for g in out if not g["duplicate"]),
+        "duplicates": sum(1 for g in out if g["duplicate"]),
+        "newest_id": out[0]["id"] if out else None,
+    }
 
 
 @router.get("/games")
@@ -122,7 +153,9 @@ async def explain_review(game_id: int, body: ExplainReviewBody, st: AppState = S
 
 @router.get("/stats")
 def stats(st: AppState = State) -> dict:
-    out = compute_stats(st.repos, st.settings.get().player_names)
+    s = st.settings.get()
+    names = list(s.player_names) + [n for n in (s.chesscom_username, s.lichess_username) if n and n not in s.player_names]
+    out = compute_stats(st.repos, names)
     out["sessions"] = st.repos.sessions.summary()
     return out
 

@@ -5,8 +5,9 @@ ChessVision AI is a study tool. It must never help during a live online game, ra
 ## What the app never does
 
 - It does not play or suggest moves into a live game, click board squares, or simulate input.
-- It does not inject scripts, read page contents, call site APIs or private endpoints, or open browser developer tools.
-- It does not store site passwords, cookies or sessions. It reads only the pixels of the screen region you select.
+- It does not inject scripts, read page contents, call private endpoints, or open browser developer tools.
+- It does not store site passwords, cookies or sessions. From the screen it reads only the pixels of the region you select.
+- The one site data it reads is your **finished** games, from the public, documented Chess.com PubAPI (`api.chess.com/pub/player/{user}/games/…`) and Lichess export API (`lichess.org/api/games/user/{user}?finished=true`), only for the username you enter, and only when you click *Review my latest game* / *Get recent games* or turn on the optional 5-minute check. No login, cookie or token is sent. Games without a final result (`1-0`, `0-1`, `1/2-1/2`) and variants are dropped, and the review itself still passes the gate, so it waits out any live-game lockout before it starts.
 
 ## The gate (`backend/chessvision/safety/gate.py`)
 

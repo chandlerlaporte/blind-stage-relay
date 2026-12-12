@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field, ValidationError, field_validator
@@ -50,6 +51,11 @@ class UserSettings(BaseModel):
     safety_extra_blocked_keywords: list[str] = Field(default_factory=list)
     # Stats
     player_names: list[str] = Field(default_factory=list)
+    # Online accounts (public usernames only, used to fetch finished games)
+    chesscom_username: str = Field("", max_length=30)
+    lichess_username: str = Field("", max_length=30)
+    auto_import_minutes: int = Field(0, ge=0, le=60)  # 0 = off
+    auto_review_new_games: bool = True
     # Setup
     setup_complete: bool = False
 
@@ -69,6 +75,14 @@ class UserSettings(BaseModel):
         v = v.strip()
         if not v.startswith("claude-") or len(v) > 64:
             raise ValueError("model id must be a claude-* model id")
+        return v
+
+    @field_validator("chesscom_username", "lichess_username")
+    @classmethod
+    def _username(cls, v: str) -> str:
+        v = (v or "").strip()
+        if v and not re.match(r"^[A-Za-z0-9_-]{2,30}$", v):
+            raise ValueError("usernames are 2-30 letters, digits, '_' or '-'")
         return v
 
     @field_validator("safety_extra_blocked_keywords", "player_names")

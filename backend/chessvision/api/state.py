@@ -46,6 +46,8 @@ class AppState:
     shutdown_event: asyncio.Event | None = None
     _api_key: str | None = None
     _backup_task: asyncio.Task | None = None
+    # Tests swap in an httpx.MockTransport; None means the real network.
+    online_transport: object | None = None
 
     # ------------------------------------------------------------------ construction
     @classmethod
